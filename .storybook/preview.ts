@@ -40,7 +40,7 @@ const preview: Preview = {
     },
     backgrounds: { options: { papyrus: { name: 'Papyrus', value: '#fafafa' }, paper: { name: 'Paper', value: '#ffffff' } } },
   },
-  initialGlobals: { backgrounds: { value: 'paper' } },
+  initialGlobals: { backgrounds: { value: 'paper', grid: true } },
   tags: ['autodocs'],
 };
 export default preview;
