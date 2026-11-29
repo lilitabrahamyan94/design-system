@@ -15,7 +15,10 @@ export function StateTable({ cols, rows }: { cols: string[]; rows: Array<{ label
     </div>
   );
 }
-export const notes = (title: string, items: string[]) => `${title}\n\n**Notes from Figma**\n\n${items.map(i => `- ${i}`).join('\n')}`;
+const inline = (t: string) => t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`(.+?)`/g, '<code>$1</code>');
+/** Component description plus a yellow "Notes from Figma" callout (open issues found in the Figma file). */
+export const notes = (title: string, items: string[]) =>
+  `${title}\n\n<div class="figma-notes"><p class="figma-notes__title">Notes from Figma</p><ul>${items.map(i => `<li>${inline(i)}</li>`).join('')}</ul></div>`;
 
 /**
  * "State" dropdown for the Playground. It drives the component's className,

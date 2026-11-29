@@ -1,3 +1,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+
+<style>
+  /* Yellow warning callout for open Figma issues */
+  .figma-notes { background: #fcf5d4; border: 1px solid #f5e17f; border-radius: 8px; padding: 16px 20px; margin: 16px 0 24px; color: #3d3300; }
+  .figma-notes__title { font-weight: 600; margin: 0 0 8px !important; }
+  .figma-notes ul { margin: 0 !important; padding-left: 20px !important; }
+  .figma-notes li { margin: 4px 0 !important; }
+  .figma-notes code { background: rgba(0,0,0,.06); border: 0; border-radius: 4px; padding: 1px 4px; }
+
+  /* FigJam-style dots instead of Storybook's line grid (the grid toggle in the toolbar) */
+  html:has(style[id^="addon-backgrounds-grid"]) .sb-show-main:not(#_),
+  html:has(style[id^="addon-backgrounds-grid"]) .docs-story:not(#_) {
+    background-image: radial-gradient(circle, rgba(0,0,0,.22) 1.2px, transparent 1.4px) !important;
+    background-size: 20px 20px !important;
+    background-position: 0 0 !important;
+    background-blend-mode: normal !important;
+  }
+</style>
