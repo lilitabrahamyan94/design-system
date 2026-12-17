@@ -19,9 +19,9 @@ const meta = {
     decisions: [
       '**Placeholder, prefix, suffix and counter are Gray-56** instead of Gray-40. Contrast went from 2.8:1 to 4.9:1.',
       '**The Read-only background is Gray-04** instead of Gray-08, so grey text on it passes 4.5:1.',
+      '**Success and Warning messages use darker colours**, Leaf Green 100 and Sun Orange 120. Contrast went from 3.2:1 to 5.0:1, and from 2.1:1 to 4.7:1.',
     ],
     issues: [
-      '**Success and Warning messages are below 4.5:1** (3.2:1 and 2.1:1). Warning needs a darker orange in the palette.',
       '**Focus is only a 1px colour change**, which is easy to miss next to Hover.',
       '**Disabled fields still show a blue info message.** It should look disabled too.',
     ],

@@ -16,8 +16,10 @@ const meta = {
   },
   parameters: {
     docs: { description: { component: notes('Buttons trigger an operation. Choose the type by how important the action is: **Primary** once per view, **Secondary** for other actions, **Tertiary** for low-emphasis actions.\n\n**Label dependent** buttons fit their label and can have a nested option (`menu`). **Centered** buttons (`block`) fill their container.', {
+    decisions: [
+      '**The focus ring is solid Twilight Blue 080 with a 2px gap.** Figma uses the same blue at 16% and 32%. Contrast went from 1.2:1 and 1.6:1 to 5.1:1.',
+    ],
     issues: [
-      '**Focus ring is below 3:1.** It is 1.2:1 on Primary, and 1.6:1 on Secondary and Tertiary. WCAG 2.2 asks for 3:1.',
       '**Secondary label is below 4.5:1 on hover and click** (4.3:1 and 3.7:1).',
       '**Tertiary looks the same on hover and click.** It needs a separate click colour.',
       '**Dark surface mode** is in Figma, but not in code yet.',

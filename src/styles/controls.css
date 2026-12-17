@@ -30,7 +30,7 @@
   --upload-hover: var(--color-gray-80-alpha-04);          /* Attach/Uploader/Hover (stacks on the background) */
   --upload-icon: var(--color-twilight-blue-080);
   --upload-title: var(--color-gray-96);                   /* Figma uses pure #000 here */
-  --upload-hint: var(--color-gray-48);                    /* Figma uses #8A8A8A here */
+  --upload-hint: var(--color-gray-64);                    /* Figma uses #8A8A8A here */
   --file-stroke: var(--color-gray-80-alpha-16);           /* Attach/Uploaded File/FIle Stroke */
   --file-hover: var(--color-gray-80-alpha-08);            /* Attach/Uploaded File/File Hover */
   --file-name: var(--color-twilight-blue-080);
