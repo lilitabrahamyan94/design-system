@@ -11,16 +11,24 @@
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "@storybook/addon-a11y": "^10.6.9",
-    "@storybook/addon-docs": "^10.6.9",
-    "@storybook/react-vite": "^10.6.9",
+    "@joshwooding/vite-plugin-react-docgen-typescript": "^0.7.0",
+    "@storybook/addon-a11y": "^11.0.5",
+    "@storybook/addon-docs": "^11.0.5",
+    "@storybook/addon-vitest": "^11.0.6",
+    "@storybook/react-vite": "^11.0.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^5.2.0",
     "axe-core": "^4.14.1",
-    "storybook": "^10.6.9",
+    "react-docgen-typescript": "^2.4.0",
+    "storybook": "^11.0.5",
     "typescript": "^5.9.3",
-    "vite": "^7.3.8"
+    "vite": "^7.3.8",
+    "vitest": "latest",
+    "@vitest/browser-playwright": "latest",
+    "@vitest/coverage-v8": "latest",
+    "playwright": "latest",
+    "@types/node": "^22"
   },
   "dependencies": {
     "react": "^19.3.1",
