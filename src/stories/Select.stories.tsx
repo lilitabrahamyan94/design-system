@@ -15,11 +15,16 @@ const meta = {
   render: args => <Select key={`${args.multiple}-${args.defaultOpen}`} {...args} error={args.error || undefined}
     defaultValue={args.multiple ? ['Weekly', 'Monthly'] : 'Quarterly'} />,
   decorators: [(S, c) => c.parameters.fullWidth ? <S /> : <div style={{ width: 240, minHeight: 330 }}><S /></div>],
-  parameters: { docs: { description: { component: notes('Select picks one option (with a clear button) or several (shown as removable labels) from a fixed list.\n\n**Keyboard:** ↓/↑ open and move, Enter or Space picks, Esc closes, Backspace removes the last label in multi-select.', [
-    '**Selected items use Inter Bold (700)**, which is not in the type scale (400/500/600).',
-    'The chevron is #9698A2, an off-palette grey.',
-    'The multi-select chip is called "Label", the same name as the field label.',
-  ]) } } },
+  parameters: { docs: { description: { component: notes('Select picks one option (with a clear button) or several (shown as removable labels) from a fixed list.\n\n**Keyboard:** ↓/↑ open and move, Enter or Space picks, Esc closes, Backspace removes the last label in multi-select.', {
+    decisions: [
+      '**Labels in multi-select use Twilight Blue 100 text** instead of Twilight Blue 080. Contrast went from 3.6:1 to 5.0:1.',
+      '**Read-only labels use Gray-64 text** instead of Gray-48. Contrast went from 2.5:1 to 4.6:1.',
+      '**The chevron uses a palette grey** (Gray-56). Figma has an off-palette one.',
+    ],
+    issues: [
+      '**Selected items use Inter Bold (700)**, which is not in the type scale (400, 500 and 600).',
+    ],
+  }) } } },
 } satisfies Meta<typeof Select>;
 export default meta;
 type Story = StoryObj<typeof meta>;

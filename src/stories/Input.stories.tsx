@@ -15,12 +15,17 @@ const meta = {
   // remount when args change, so defaultValue and the counter update live
   render: args => <Input key={String(args.defaultValue)} {...args} error={args.error || undefined} />,
   decorators: [(S, c) => c.parameters.fullWidth ? <S /> : <div style={{ width: 240 }}><S /></div>],
-  parameters: { docs: { description: { component: notes('Input takes a single line of text or numbers, like a name, email or password. It uses a real `<input>`, so all native attributes work (`type`, `inputMode`, `autoComplete`...).\n\n**Anatomy:** asterisk (required) · label · field description (info icon) · leading icon · prefix/suffix · placeholder · value · assistive message · symbol counter.', [
-    '**Disabled and Read-only look swapped.** Disabled keeps a white background, and Read-only uses the variable named "Background Disabled" (#EBEBEB).',
-    '**Disabled fields still show a blue info message.**',
-    '**Focus is a 1px colour change only**, which is easy to miss next to Hover.',
-    '**Warning text #F2A455 is about 2:1 on white**, and Success #48A348 about 3.2:1. 11px text needs 4.5:1.',
-  ]) } } },
+  parameters: { docs: { description: { component: notes('Input takes a single line of text or numbers, like a name, email or password. It uses a real `<input>`, so all native attributes work (`type`, `inputMode`, `autoComplete`...).\n\n**Anatomy:** asterisk (required) · label · field description (info icon) · leading icon · prefix/suffix · placeholder · value · assistive message · symbol counter.', {
+    decisions: [
+      '**Placeholder, prefix, suffix and counter are Gray-56** instead of Gray-40. Contrast went from 2.8:1 to 4.9:1.',
+      '**The Read-only background is Gray-04** instead of Gray-08, so grey text on it passes 4.5:1.',
+    ],
+    issues: [
+      '**Success and Warning messages are below 4.5:1** (3.2:1 and 2.1:1). Warning needs a darker orange in the palette.',
+      '**Focus is only a 1px colour change**, which is easy to miss next to Hover.',
+      '**Disabled fields still show a blue info message.** It should look disabled too.',
+    ],
+  }) } } },
 } satisfies Meta<typeof Input>;
 export default meta;
 type Story = StoryObj<typeof meta>;
