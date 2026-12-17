@@ -1,0 +1,27 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { ElevationSample, Surfaces } from '../foundations/Foundations';
+
+<Meta title="Foundations/Elevation" />
+
+# Elevation and surfaces
+
+Surface colours and shadows show depth. They help people see which elements belong together and which one is on top.
+
+## Surfaces
+
+Put lighter surfaces on darker ones: a Paper card on a Papyrus page. The names come from the Figma kit.
+
+<Unstyled><Surfaces /></Unstyled>
+
+**Amethyst** is for small elements that must stand out, like tooltips and menus. Don't use it for large areas.
+
+## Elevation
+
+Use a shadow only when an element is more important right now or needs an answer: a popup, an open dropdown, a toast.
+
+<Unstyled><ElevationSample /></Unstyled>
+
+## Notes from Figma
+
+- **Shadow opacity:** the kit page says 0.8. The shadow on the page is 0.08, so I used 0.08.
+- **Tooltip shadow:** it has a pink tint from the old brand colour. In code it is neutral black.
