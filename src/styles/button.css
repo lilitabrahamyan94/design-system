@@ -2,14 +2,14 @@
    Needs colors.css + typography.css. Component tokens below map 1:1 to Figma "Button/…" variables. */
 :root {
   /* Primary */
-  --button-primary-bg: var(--color-twilight-blue-080);              /* Button/Primary/Default BG #006ECE */
+  --button-primary-bg: var(--color-electric-indigo-080);              /* Button/Primary/Default BG */
   --button-primary-label: var(--color-base-white);                  /* Button/Primary/Default Label + Icon */
   --button-primary-divider: var(--color-gray-80-alpha-16);          /* Button/Primary/Divider */
   --button-primary-hover-overlay: var(--color-gray-80-alpha-32);    /* Button/Primary/Hover Background */
   --button-primary-active-overlay: var(--color-gray-80-alpha-48);   /* Button/Primary/Click Response Background */
   --button-primary-disabled-bg: var(--color-gray-80-alpha-08);      /* Button/Primary/Disabled Backgroung */
   --button-primary-disabled-label: var(--color-gray-32);            /* Button/Primary/Disabled Label + Icon #ADADAD */
-  --button-primary-focus: var(--color-twilight-blue-080);           /* Button/Primary/Focus Indicator. Figma uses 16% opacity, 1.2:1 */
+  --button-primary-focus: var(--color-electric-indigo-080);           /* Button/Primary/Focus Indicator. Figma uses 16% opacity, 1.2:1 */
   /* Secondary */
   --button-secondary-label: var(--color-gray-56);                   /* Button/Secondary/Label + Icon #707070 */
   --button-secondary-stroke: var(--color-gray-80-alpha-16);         /* Button/Secondary/Default Stroke */
@@ -17,12 +17,12 @@
   --button-secondary-active-bg: var(--color-gray-80-alpha-16);      /* Button/Secondary/Click Response */
   --button-secondary-disabled-bg: var(--color-gray-80-alpha-08);    /* Button/Secondary/Disabled Backgroung */
   --button-secondary-disabled-label: var(--color-gray-32);          /* Button/Secondary/Disabled Label + Icon */
-  --button-secondary-focus: var(--color-twilight-blue-080);         /* Button/Secondary/Focus Indicator. Figma uses 32% opacity, 1.6:1 */
+  --button-secondary-focus: var(--color-electric-indigo-080);         /* Button/Secondary/Focus Indicator. Figma uses 32% opacity, 1.6:1 */
   /* Tertiary */
-  --button-tertiary-label: var(--color-twilight-blue-080);          /* Button/Tertirary/Default */
-  --button-tertiary-hover-label: #185284;                           /* hard-coded in Figma, not the Hover variable */
+  --button-tertiary-label: var(--color-electric-indigo-080);          /* Button/Tertirary/Default */
+  --button-tertiary-hover-label: #443393;                           /* Electric Indigo 080 under the Click overlay, hard-coded as in Figma */
   --button-tertiary-disabled-label: var(--color-gray-32);           /* Button/Tertirary/Disabled */
-  --button-tertiary-focus: var(--color-twilight-blue-080);          /* Button/Tertirary/Focus Indicator. Figma uses 32% opacity, 1.6:1 */
+  --button-tertiary-focus: var(--color-electric-indigo-080);          /* Button/Tertirary/Focus Indicator. Figma uses 32% opacity, 1.6:1 */
   --button-radius: 8px;                                             /* Border Radius */
 }
 
