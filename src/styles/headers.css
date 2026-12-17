@@ -1,0 +1,49 @@
+/* Headers — Header, Page Header, Avatar. From the Figma "Headers" page. */
+:root {
+  --header-bg: var(--color-base-white);               /* Surface/Paper */
+  --header-stroke: var(--color-gray-08);
+  --nav-label: var(--color-gray-56);
+  --nav-label-active: var(--color-gray-96);
+  --nav-selected: var(--color-electric-indigo-080);   /* Figma uses the old pink */
+  --avatar-empty-bg: #e1e1e1;
+  --avatar-empty-icon: var(--color-gray-56);
+}
+.ds-header { box-sizing: border-box; display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; align-items: center; gap: 24px; height: 48px; padding: 0 8px; background: var(--header-bg); border-bottom: 1px solid var(--header-stroke); font-family: var(--font-family-sans); color: var(--color-gray-96); }
+.ds-header__brand { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+.ds-header__logo { display: inline-flex; align-items: center; max-height: 24px; }
+.ds-header__divider { width: 1px; height: 8px; background: var(--color-gray-24); }
+.ds-header__app { font-size: 14px; line-height: 20px; letter-spacing: .02em; color: var(--color-gray-80); }
+.ds-header__nav { display: flex; gap: 16px; align-self: stretch; overflow-x: auto; scrollbar-width: none; }
+.ds-header__item { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; height: 47px; padding-top: 2px; border-bottom: 2px solid transparent; font-size: 12px; line-height: 16px; white-space: nowrap; color: var(--nav-label); cursor: pointer; }
+.ds-header__item:is(:hover, .is-hover) { color: var(--nav-label-active); }
+.ds-header__item[aria-current] { color: var(--nav-label-active); font-weight: 500; border-bottom-color: var(--nav-selected); }
+.ds-header__account { grid-column: 3; display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.ds-header__btn { all: unset; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; color: var(--color-gray-56); cursor: pointer; }
+.ds-header__btn:hover { background: var(--color-gray-80-alpha-04); color: var(--color-gray-96); }
+.ds-header__user { all: unset; display: inline-flex; align-items: center; gap: 8px; font-size: 12px; line-height: 16px; white-space: nowrap; border-radius: 16px; cursor: pointer; }
+.ds-header :is(.ds-header__item, .ds-header__btn, .ds-header__user):focus-visible, .ds-page-header__back:focus-visible { outline: 2px solid var(--color-electric-indigo-080); outline-offset: -2px; }
+
+.ds-page-header { box-sizing: border-box; display: flex; align-items: center; gap: 16px; min-height: 64px; padding: 14px 24px; background: var(--color-gray-02); font-family: var(--font-family-sans); }
+.ds-page-header__back { all: unset; box-sizing: border-box; width: 32px; height: 32px; flex: none; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--color-gray-80-alpha-16); border-radius: 8px; color: var(--color-gray-56); cursor: pointer; }
+.ds-page-header__back > span { transform: scaleX(-1); }
+.ds-page-header__back:hover { background: var(--color-gray-80-alpha-04); color: var(--color-gray-96); }
+.ds-page-header__text { flex: 1; min-width: 0; }
+.ds-page-header__title { margin: 0; font-size: 16px; line-height: 20px; font-weight: 500; color: var(--color-gray-96); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-page-header__sub { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--color-gray-56); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-page-header__sub a { color: var(--color-electric-indigo-080); text-decoration: none; }
+.ds-page-header__sub a:hover { text-decoration: underline; }
+.ds-page-header__actions { flex: none; }
+
+.ds-avatar { display: inline-flex; align-items: center; justify-content: center; flex: none; box-sizing: border-box; border-radius: 50%; overflow: hidden; background: var(--avatar-empty-bg); color: var(--avatar-empty-icon); font-family: var(--font-family-sans); font-weight: 700; line-height: 1; }
+.ds-avatar--s { width: 24px; height: 24px; font-size: 10px; } .ds-avatar--m { width: 32px; height: 32px; font-size: 12px; }
+.ds-avatar--s svg { width: 16px; height: 16px; }
+.ds-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ds-avatar:is([class*="--tint-"], .ds-avatar--more) { color: #fff; }
+.ds-avatar--tint-0 { background: var(--color-floral-purple-100); } .ds-avatar--tint-1 { background: var(--color-electric-indigo-080); } .ds-avatar--tint-2 { background: var(--color-leaf-green-100); } .ds-avatar--tint-3 { background: var(--color-sun-orange-120); }
+.ds-avatar--more { background: var(--color-gray-64); }
+.ds-avatars { display: inline-flex; }
+.ds-avatars > * + * { margin-left: -5px; }
+.ds-avatars > * { box-shadow: 0 0 0 1px var(--color-base-white); }
+
+@media (max-width: 900px) { .ds-header { display: flex; } .ds-header__nav { flex: 1; min-width: 0; } .ds-header__app, .ds-header__divider, .ds-header__user > span:first-child:not(.ds-avatar) { display: none; } .ds-header__account { margin-left: auto; } .ds-page-header { flex-wrap: wrap; } }
+@media (max-width: 600px) { .ds-page-header__text { flex-basis: calc(100% - 48px); } }
