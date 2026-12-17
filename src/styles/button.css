@@ -9,7 +9,7 @@
   --button-primary-active-overlay: var(--color-gray-80-alpha-48);   /* Button/Primary/Click Response Background */
   --button-primary-disabled-bg: var(--color-gray-80-alpha-08);      /* Button/Primary/Disabled Backgroung */
   --button-primary-disabled-label: var(--color-gray-32);            /* Button/Primary/Disabled Label + Icon #ADADAD */
-  --button-primary-focus: #006ece29;                                /* Button/Primary/Focus Indicator (16% — see note) */
+  --button-primary-focus: var(--color-twilight-blue-080);           /* Button/Primary/Focus Indicator. Figma uses 16% opacity, 1.2:1 */
   /* Secondary */
   --button-secondary-label: var(--color-gray-56);                   /* Button/Secondary/Label + Icon #707070 */
   --button-secondary-stroke: var(--color-gray-80-alpha-16);         /* Button/Secondary/Default Stroke */
@@ -17,12 +17,12 @@
   --button-secondary-active-bg: var(--color-gray-80-alpha-16);      /* Button/Secondary/Click Response */
   --button-secondary-disabled-bg: var(--color-gray-80-alpha-08);    /* Button/Secondary/Disabled Backgroung */
   --button-secondary-disabled-label: var(--color-gray-32);          /* Button/Secondary/Disabled Label + Icon */
-  --button-secondary-focus: #006ece52;                              /* Button/Secondary/Focus Indicator */
+  --button-secondary-focus: var(--color-twilight-blue-080);         /* Button/Secondary/Focus Indicator. Figma uses 32% opacity, 1.6:1 */
   /* Tertiary */
   --button-tertiary-label: var(--color-twilight-blue-080);          /* Button/Tertirary/Default */
   --button-tertiary-hover-label: #185284;                           /* hard-coded in Figma, not the Hover variable */
   --button-tertiary-disabled-label: var(--color-gray-32);           /* Button/Tertirary/Disabled */
-  --button-tertiary-focus: #006ece52;                               /* Button/Tertirary/Focus Indicator */
+  --button-tertiary-focus: var(--color-twilight-blue-080);          /* Button/Tertirary/Focus Indicator. Figma uses 32% opacity, 1.6:1 */
   --button-radius: 8px;                                             /* Border Radius */
 }
 
@@ -77,7 +77,7 @@
 .btn--tertiary:is(:disabled, .is-disabled) { color: var(--button-tertiary-disabled-label); }
 
 /* ---------- Focus (keyboard) ---------- */
-.btn:focus-visible, .btn.is-focus, .btn-split:has(> button:focus-visible), .btn-split.is-focus { outline: 2px solid var(--ring); outline-offset: 0; }
+.btn:focus-visible, .btn.is-focus, .btn-split:has(> button:focus-visible), .btn-split.is-focus { outline: 2px solid var(--ring); outline-offset: 2px; }
 .btn-split > button:focus-visible { outline: none; }
 .btn--primary { --ring: var(--button-primary-focus); }
 .btn--secondary { --ring: var(--button-secondary-focus); }

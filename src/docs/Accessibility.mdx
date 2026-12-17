@@ -10,7 +10,7 @@ Text needs a contrast of **4.5:1** (WCAG 1.4.3). Most text in this kit is 11–1
 
 ## Contrast fixes
 
-These colours come from the Figma kit and did not pass. They were changed to the nearest token that does.
+These colours come from the Figma kit and did not pass. They were changed to tokens that do. Sun Orange 120 is new: the palette had no orange that was dark enough.
 
 <Markdown>{`
 | Where | Before | After | Contrast |
@@ -20,6 +20,11 @@ These colours come from the Figma kit and did not pass. They were changed to the
 | Multi-select label | Twilight Blue 080 \`#006ECE\` | Twilight Blue 100 \`#0058A5\` | 3.6:1 → **5.0:1** |
 | Read-only multi-select label | Gray-48 \`#858585\` | Gray-64 \`#5C5C5C\` | 2.5:1 → **4.6:1** |
 | Selected date | Gray-08 \`#EBEBEB\` | White \`#FFFFFF\` | 4.3:1 → **5.1:1** |
+| Success message | Leaf Green 080 \`#48A348\` | Leaf Green 100 \`#008200\` | 3.2:1 → **5.0:1** |
+| Warning message | Sun Orange 080 \`#F2A455\` | Sun Orange 120 \`#B25E00\` | 2.1:1 → **4.7:1** |
+| Uploader hint | Gray-48 \`#858585\` | Gray-64 \`#5C5C5C\` | 3.4:1 → **6.2:1** |
+| Primary button focus ring | Twilight Blue 080 at 16% | Twilight Blue 080 with a 2px gap | 1.2:1 → **5.1:1** |
+| Secondary and Tertiary button focus ring | Twilight Blue 080 at 32% | Twilight Blue 080 with a 2px gap | 1.6:1 → **5.1:1** |
 `}</Markdown>
 
 ## Known issues
@@ -29,20 +34,15 @@ These colours come from the Figma kit and did not pass. They were changed to the
 <Markdown>{`
 | Where | Contrast | Plan |
 |---|---|---|
-| Warning message, Sun Orange 080 | 2.1:1 | Add a darker orange to the palette |
-| Success message, Leaf Green 080 | 3.2:1 | Use Leaf Green 100 (5.0:1) |
-| Uploader hint, Gray-48 | 3.4:1 | Use Gray-56 |
 | Secondary button label on hover and click, Gray-56 | 4.3:1 and 3.7:1 | Use a darker grey |
 | File name in the error state, Red Blaze 080 | 4.0:1 | Use a darker red |
 `}</Markdown>
 
-**Focus rings and borders, need 3:1** (WCAG 1.4.11)
+**Borders, need 3:1** (WCAG 1.4.11)
 
 <Markdown>{`
 | Where | Contrast |
 |---|---|
-| Primary button focus ring | 1.2:1 |
-| Secondary and Tertiary button focus ring | 1.6:1 |
 | Field, radio and checkbox border, Gray-24 | 1.8:1 |
 `}</Markdown>
 

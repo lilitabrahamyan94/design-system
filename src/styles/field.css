@@ -19,9 +19,9 @@
   --field-counter: var(--color-gray-56);                        /* Field/Symbol Counter */
   --field-counter-disabled: var(--color-gray-24);               /* Field/Disabled Symbol Counter */
   --field-msg-info: var(--color-twilight-blue-080);             /* Field/Messages/Message Info */
-  --field-msg-success: var(--color-leaf-green-080);             /* Field/Messages/Message Success */
+  --field-msg-success: var(--color-leaf-green-100);             /* Field/Messages/Message Success. Figma uses 080, 3.2:1 */
   --field-msg-error: var(--color-red-blaze-080);                /* Field/Messages/Message Error */
-  --field-msg-warning: var(--color-sun-orange-080);             /* Field/Messages/Message Warning */
+  --field-msg-warning: var(--color-sun-orange-120);             /* Field/Messages/Message Warning. Figma uses 080, 2.1:1 */
   --field-radius: 8px;
   /* Dropdown */
   --dropdown-bg: var(--color-base-white);                       /* Surface/Paper */
