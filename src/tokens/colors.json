@@ -186,7 +186,10 @@
       "120": {
         "$value": "#b25e00",
         "$type": "color",
-        "$description": "Added for warning text (4.7:1 on white). Not in Figma yet"
+        "$description": "Added for warning text (4.7:1 on white). Not in Figma yet",
+        "$extensions": {
+          "figma": "Sun Orange 120"
+        }
       }
     },
     "sand-yellow": {
@@ -337,40 +340,40 @@
         }
       }
     },
-    "twilight-blue": {
+    "electric-indigo": {
       "020": {
-        "$value": "#bfdbf3",
+        "$value": "#d4ccfa",
         "$type": "color",
         "$extensions": {
-          "figma": "Twilight Blue 020"
+          "figma": "Electric Indigo 020"
         }
       },
       "040": {
-        "$value": "#80b6e7",
+        "$value": "#aa99f5",
         "$type": "color",
         "$extensions": {
-          "figma": "Twilight Blue 040"
+          "figma": "Electric Indigo 040"
         }
       },
       "060": {
-        "$value": "#4092da",
+        "$value": "#7f66f0",
         "$type": "color",
         "$extensions": {
-          "figma": "Twilight Blue 060"
+          "figma": "Electric Indigo 060"
         }
       },
       "080": {
-        "$value": "#006ece",
+        "$value": "#5433eb",
         "$type": "color",
         "$extensions": {
-          "figma": "Twilight Blue 080"
+          "figma": "Electric Indigo 080"
         }
       },
       "100": {
-        "$value": "#0058a5",
+        "$value": "#4329bc",
         "$type": "color",
         "$extensions": {
-          "figma": "Twilight Blue 100"
+          "figma": "Electric Indigo 100"
         }
       }
     },
@@ -411,43 +414,6 @@
         }
       }
     },
-    "brand-fuchsia": {
-      "020": {
-        "$value": "#fae1ef",
-        "$type": "color",
-        "$extensions": {
-          "figma": "Brand Fuchsia 020"
-        }
-      },
-      "040": {
-        "$value": "#fcafd8",
-        "$type": "color",
-        "$extensions": {
-          "figma": "Brand Fuchsia 040"
-        }
-      },
-      "060": {
-        "$value": "#ff80c5",
-        "$type": "color",
-        "$extensions": {
-          "figma": "Brand Fuchsia 060"
-        }
-      },
-      "080": {
-        "$value": "#ff4dad",
-        "$type": "color",
-        "$extensions": {
-          "figma": "Brand Fuchsia 080"
-        }
-      },
-      "100": {
-        "$value": "#ff008a",
-        "$type": "color",
-        "$extensions": {
-          "figma": "Brand Fuchsia 100"
-        }
-      }
-    },
     "red-blaze": {
       "020": {
         "$value": "#fad4d4",
@@ -485,43 +451,6 @@
         },
         "$description": "Check: breaks the scale (darker than 080, hue shifts to maroon)"
       }
-    },
-    "brand-fuchsia-100-alpha": {
-      "04": {
-        "$value": "#ff008a0a",
-        "$type": "color",
-        "$extensions": {
-          "figma": "Brand Fuchsia 100 alpha 04"
-        }
-      },
-      "08": {
-        "$value": "#ff008a14",
-        "$type": "color",
-        "$extensions": {
-          "figma": "Brand Fuchsia 100 alpha 08"
-        }
-      },
-      "16": {
-        "$value": "#ff008a29",
-        "$type": "color",
-        "$extensions": {
-          "figma": "Brand Fuchsia 100 alpha 16"
-        }
-      },
-      "32": {
-        "$value": "#ff008a52",
-        "$type": "color",
-        "$extensions": {
-          "figma": "Brand Fuchsia 100 alpha 32"
-        }
-      },
-      "48": {
-        "$value": "#ff008a7a",
-        "$type": "color",
-        "$extensions": {
-          "figma": "Brand Fuchsia 100 alpha 48"
-        }
-      }
     }
   },
   "semantic": {
@@ -557,16 +486,6 @@
         "$extensions": {
           "figma": "Surface/Clay"
         }
-      }
-    },
-    "brand": {
-      "primary": {
-        "$value": "{color.brand-fuchsia.100}",
-        "$type": "color",
-        "$extensions": {
-          "figma": "Brand Fuchsia 100"
-        },
-        "$description": "Proposed \u2014 not a Figma variable yet"
       }
     },
     "feedback": {
