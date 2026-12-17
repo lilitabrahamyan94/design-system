@@ -1,0 +1,101 @@
+/* Feedback & Overlays — Toast, Notification, Loader, Modal, Alert Dialog, Tooltip, Menu. From the Figma "Feedback & Overlays" page. */
+:root {
+  --tone-info: var(--color-electric-indigo-080);     /* was Twilight Blue in Figma */
+  --tone-success: var(--color-leaf-green-100);
+  --tone-warning: var(--color-sun-orange-120);       /* Figma uses Orange 080 (2:1) */
+  --tone-error: var(--color-red-blaze-080);
+  --toast-shadow: 0 4px 4px rgba(0, 0, 0, .05), 0 0 24px rgba(0, 0, 0, .08);
+  --note-info: #5433eb29;                            /* Electric Indigo 080 at 16% */
+  --note-success: #00820029;                         /* Leaf Green 100 at 16% */
+  --note-warning: #f0cd2852;                         /* Sand Yellow 100 at 32% */
+  --note-error: #e81a1a29;                           /* Red Blaze 080 at 16% */
+  --note-button: var(--color-gray-80);               /* Figma uses #707070 (under 4.5:1 on the tints) */
+  --modal-bg: var(--color-base-white);               /* Popup/Surface */
+  --modal-stroke: var(--color-gray-08);              /* Popup/Stroke */
+  --modal-shadow: 0 0 32px rgba(0, 0, 0, .08);
+  --modal-backdrop: var(--color-gray-80-alpha-16);   /* Gray-80, 0.16 */
+  --alert-bg: var(--color-sand-yellow-020);
+  --tip-bg: var(--color-gray-80);                    /* Surface/Amethyst */
+  --tip-text: var(--color-gray-08);                  /* Text/Dark Surface/Primary */
+  --tip-text-2: var(--color-gray-32);                /* Text/Dark Surface/Secondary */
+  --tip-shadow: 0 0 24px rgba(0, 0, 0, .16);         /* Figma uses a pink shadow from the old brand */
+  --menu-hover: #474747;
+  --menu-danger: var(--color-red-blaze-040);
+  --menu-selected: var(--color-electric-indigo-020);
+}
+.ds-tone--info { color: var(--tone-info); } .ds-tone--success { color: var(--tone-success); } .ds-tone--warning { color: var(--tone-warning); } .ds-tone--error { color: var(--tone-error); }
+.ds-close { width: 24px; height: 24px; }
+
+.ds-toast { box-sizing: border-box; display: flex; gap: 8px; align-items: flex-start; width: 320px; max-width: 100%; padding: 15px; background: var(--color-base-white); border: 1px solid var(--color-gray-08); border-radius: 8px; box-shadow: var(--toast-shadow); font-family: var(--font-family-sans); font-size: 12px; line-height: 16px; }
+.ds-toast__icon { width: 24px; height: 24px; }
+.ds-toast__icon svg { width: 24px; height: 24px; }
+.ds-toast__text { flex: 1; min-width: 0; padding: 4px 0; }
+.ds-toast__title { margin: 0; font-weight: 500; color: var(--color-gray-96); }
+.ds-toast__sub { margin-top: 4px; color: var(--color-gray-56); }
+.ds-toast > .ds-close { margin: -4px; }
+.ds-toast-region { position: fixed; z-index: 1000; top: 24px; right: 24px; display: flex; flex-direction: column; gap: 8px; max-width: calc(100vw - 48px); pointer-events: none; }
+.ds-toast-region > * { pointer-events: auto; animation: ds-toast-in .2s ease-out; }
+@keyframes ds-toast-in { from { opacity: 0; transform: translateY(-8px); } }
+
+.ds-note { box-sizing: border-box; display: flex; gap: 11px; align-items: flex-start; padding: 11px; border: 1px solid var(--color-gray-80-alpha-08); border-radius: 8px; font-family: var(--font-family-sans); font-size: 12px; line-height: 16px; font-weight: 500; color: var(--color-gray-96); }
+.ds-note--info { background: var(--note-info); } .ds-note--success { background: var(--note-success); } .ds-note--warning { background: var(--note-warning); } .ds-note--error { background: var(--note-error); }
+.ds-note__body { flex: 1; min-width: 0; }
+.ds-note__actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.ds-note__actions .btn--secondary { color: var(--note-button); }
+
+.ds-loader { height: 2px; background: var(--color-gray-16); overflow: hidden; position: relative; }
+.ds-loader span { display: block; height: 100%; background: var(--color-electric-indigo-080); transition: width .3s; }
+.ds-loader--moving span { width: 25%; animation: ds-loader 1.4s ease-in-out infinite; }
+@keyframes ds-loader { from { transform: translateX(-100%); } to { transform: translateX(400%); } }
+
+.ds-modal, .ds-alert { box-sizing: border-box; padding: 0; border: 1px solid var(--modal-stroke); border-radius: 8px; background: var(--modal-bg); box-shadow: var(--modal-shadow); font-family: var(--font-family-sans); color: var(--color-gray-96); max-width: calc(100vw - 32px); max-height: calc(100vh - 32px); overflow: hidden; }
+.ds-modal::backdrop, .ds-alert::backdrop { background: var(--modal-backdrop); }
+.ds-modal[open] { display: flex; flex-direction: column; }
+.ds-modal.is-inline, .ds-alert.is-inline { position: static; margin: 0; }
+.ds-modal--xs { width: 320px; min-height: 240px; } .ds-modal--s { width: 480px; min-height: 320px; } .ds-modal--m { width: 640px; min-height: 400px; } .ds-modal--l { width: 960px; min-height: 480px; }
+.ds-modal__head { padding: 11px 23px; border-bottom: 1px solid transparent; display: flex; flex-direction: column; gap: 8px; }
+.ds-modal__head.is-scrolled { border-bottom-color: var(--modal-stroke); }
+.ds-modal__row { display: flex; align-items: center; gap: 8px; min-height: 32px; }
+.ds-modal__row .ds-close { margin-right: -4px; }
+.ds-modal__title { flex: 1; min-width: 0; margin: 0; font-size: 14px; line-height: 16px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-modal__body { flex: 1; min-height: 0; overflow: auto; padding: 4px 23px 24px; font-size: 14px; line-height: 20px; }
+.ds-modal__foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 15px 23px; border-top: 1px solid var(--modal-stroke); }
+.ds-modal__actions { margin-left: auto; display: flex; gap: 8px; }
+
+.ds-alert { width: 320px; background: var(--alert-bg); border-color: var(--color-gray-80-alpha-16); }
+.ds-alert__body { padding: 23px 23px 24px; display: flex; flex-direction: column; gap: 12px; }
+.ds-alert__icon { color: var(--tone-warning); }
+.ds-alert__icon svg { width: 32px; height: 32px; }
+.ds-alert__title { margin: 0; font-size: 14px; line-height: 16px; font-weight: 500; }
+.ds-alert__text { margin-top: 4px; font-size: 12px; line-height: 16px; color: var(--color-gray-56); }
+.ds-alert__foot { display: flex; justify-content: flex-end; gap: 8px; padding: 15px 23px; border-top: 1px solid var(--color-gray-80-alpha-08); }
+.ds-alert__foot .btn--secondary { color: var(--note-button); }
+
+.ds-tip-wrap { position: relative; display: inline-flex; }
+.ds-tip { position: absolute; z-index: 900; width: max-content; filter: drop-shadow(var(--tip-shadow)); --tip-gap: 12px; }
+.ds-tip::after { content: ""; position: absolute; width: 10px; height: 10px; background: var(--tip-bg); border-radius: 1px; transform: rotate(45deg); }
+.ds-tip--top { bottom: 100%; left: 50%; transform: translateX(-50%); padding-bottom: var(--tip-gap); }
+.ds-tip--bottom { top: 100%; left: 50%; transform: translateX(-50%); padding-top: var(--tip-gap); }
+.ds-tip--left { right: 100%; top: 50%; transform: translateY(-50%); padding-right: var(--tip-gap); }
+.ds-tip--right { left: 100%; top: 50%; transform: translateY(-50%); padding-left: var(--tip-gap); }
+.ds-tip--top::after { bottom: 7px; left: calc(50% - 5px); } .ds-tip--bottom::after { top: 7px; left: calc(50% - 5px); }
+.ds-tip--left::after { right: 7px; top: calc(50% - 5px); } .ds-tip--right::after { left: 7px; top: calc(50% - 5px); }
+.ds-tip__box { box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 64px; max-width: 240px; padding: 16px; border-radius: 8px; background: var(--tip-bg); color: var(--tip-text); font-family: var(--font-family-sans); font-size: 12px; line-height: 16px; text-align: left; white-space: normal; }
+.ds-tip--l .ds-tip__box { min-width: 240px; max-width: min(480px, 90vw); padding: 24px; gap: 16px; font-size: 14px; line-height: 20px; }
+.ds-tip__icon { display: inline-flex; color: var(--tip-text-2); }
+.ds-tip__text strong, .ds-tip__text b { font-weight: 500; color: var(--color-base-white); }
+.ds-tip__action { all: unset; box-sizing: border-box; height: 24px; padding: 0 11px; display: inline-flex; align-items: center; border: 1px solid var(--color-gray-56); border-radius: 8px; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--tip-text-2); cursor: pointer; }
+.ds-tip__action:hover { color: var(--color-base-white); border-color: var(--color-gray-40); }
+.ds-tip__action:focus-visible { outline: 2px solid var(--color-base-white); outline-offset: 2px; }
+
+.ds-menu { box-sizing: border-box; width: 240px; max-height: 320px; overflow: auto; background: var(--tip-bg); border-radius: 12px; font-family: var(--font-family-sans); scrollbar-color: var(--color-gray-56) transparent; scrollbar-width: thin; }
+.ds-menu__group { padding: 12px 16px 4px; font-size: 10px; line-height: 16px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: var(--color-gray-32); }
+.ds-menu__item { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 8px; width: 100%; padding: 12px 16px; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--tip-text-2); cursor: pointer; }
+.ds-menu__item > span:not([aria-hidden]) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-menu__item:is(:hover, :focus-visible, .is-hover) { background: var(--menu-hover); color: var(--color-base-white); }
+.ds-menu__item:focus-visible { outline: 2px solid var(--color-electric-indigo-040); outline-offset: -2px; border-radius: 12px; }
+.ds-menu__item--danger, .ds-menu__item--danger:is(:hover, :focus-visible) { color: var(--menu-danger); }
+.ds-menu__item.is-selected { background: var(--menu-hover); color: var(--menu-selected); font-weight: 600; }
+.ds-menu__item:disabled { color: var(--color-gray-48); background: none; cursor: not-allowed; }
+
+@media (prefers-reduced-motion: reduce) { .ds-toast-region > * { animation: none; } .ds-loader--moving span { animation-duration: 4s; } }
