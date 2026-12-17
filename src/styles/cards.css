@@ -1,0 +1,72 @@
+/* Cards — Card, Metric Card, Section Card, Empty State. From the Figma "Cards" page. */
+:root {
+  --card-bg: var(--color-base-white);                /* Surface/Paper */
+  --card-stroke: var(--color-gray-08);               /* Card/Stroke */
+  --card-head-secondary: var(--color-gray-02);       /* Surface/Papyrus */
+  --card-radius: 8px;
+  --card-title: var(--color-gray-96);                /* Text/Light Surface/Primary */
+  --card-icon: var(--color-gray-56);                 /* Figma uses #999999 (2.8:1) */
+  --metric-desc: var(--color-gray-56);               /* Text/Light Surface/Secondary */
+  --metric-positive: var(--color-leaf-green-100);    /* Text/Light Surface/Success */
+  --metric-negative: var(--color-red-blaze-080);     /* Text/Light Surface/Error */
+  --section-card-stroke: var(--color-gray-80-alpha-08);
+  --section-card-stroke-hover: var(--color-gray-80-alpha-16);
+  --section-card-shadow-hover: 0 2px 12px rgba(0, 0, 0, .08);
+  --section-card-disabled: var(--color-gray-04);     /* Surface/Clay */
+}
+.ds-card { box-sizing: border-box; background: var(--card-bg); border: 1px solid var(--card-stroke); border-radius: var(--card-radius); overflow: clip; font-family: var(--font-family-sans); color: var(--card-title); display: flex; flex-direction: column; }
+.ds-card--primary { border-bottom-width: 3px; }
+.ds-card__head { display: flex; align-items: center; gap: 16px; box-sizing: border-box; min-height: 48px; padding: 0 16px 0 24px; border-bottom: 2px solid var(--card-stroke); }
+.ds-card.is-collapsed .ds-card__head { border-bottom: 0; }
+.ds-card__title { flex: 1; min-width: 0; margin: 0; font-size: 16px; line-height: 20px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-card__actions { display: flex; gap: 4px; align-items: center; flex: none; }
+.ds-card__toggle, .ds-section-card__info, .ds-close { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; flex: none; border-radius: 8px; color: var(--card-icon); cursor: pointer; }
+.ds-card__toggle { width: 32px; height: 32px; }
+.ds-card__toggle:hover, .ds-section-card__info:hover, .ds-close:hover { color: var(--color-gray-80); background: var(--color-gray-80-alpha-04); }
+.ds-card__toggle:focus-visible, .ds-section-card__info:focus-visible, .ds-close:focus-visible { outline: 2px solid var(--color-electric-indigo-080); outline-offset: 0; }
+.ds-card__body { padding: 24px; font-size: 14px; line-height: 20px; flex: 1; }
+.ds-card__body[hidden] { display: none; }
+.ds-card__body--flush { padding: 0; }
+.ds-card__foot { padding: 0 24px 24px; font-size: 12px; line-height: 16px; color: var(--color-gray-56); display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.ds-card--secondary > .ds-card__head { min-height: 40px; gap: 4px; padding: 0 8px 0 16px; background: var(--card-head-secondary); }
+.ds-card--secondary > .ds-card__head .ds-card__title { font-size: 14px; line-height: 16px; }
+.ds-card--secondary > .ds-card__body:not(.ds-card__body--flush) { padding: 16px; }
+.ds-card--conversational { border-radius: 16px; border-bottom-width: 2px; }
+.ds-card--conversational > .ds-card__head { border-bottom: 0; min-height: 68px; }
+.ds-card--conversational > .ds-card__body { padding-top: 0; }
+
+.ds-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 32px 24px; text-align: center; font-family: var(--font-family-sans); }
+.ds-empty__icon { color: var(--color-gray-24); }
+.ds-empty__icon svg { width: 24px; height: 24px; }
+.ds-empty__title { margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--card-title); }
+.ds-empty__hint { margin: 0; font-size: 12px; line-height: 16px; color: var(--metric-desc); }
+
+.ds-metric { box-sizing: border-box; background: var(--card-bg); border: 1px solid var(--card-stroke); border-bottom-width: 2px; border-radius: var(--card-radius); padding: 23px 23px 22px; display: flex; flex-direction: column; gap: 8px; min-width: 160px; font-family: var(--font-family-sans); font-size: 12px; line-height: 16px; }
+.ds-metric--compact { padding: 11px 11px 10px; gap: 4px; }
+.ds-metric__head { display: flex; gap: 8px; align-items: center; }
+.ds-metric__title { margin: 0; flex: 1; font-weight: 500; color: var(--card-title); }
+.ds-metric__dot { width: 8px; height: 8px; border-radius: 50%; margin: 4px; flex: none; }
+.ds-metric__dot--positive { background: var(--color-leaf-green-100); }
+.ds-metric__dot--negative { background: var(--color-red-blaze-080); }
+.ds-metric__dot--warning { background: var(--color-sun-orange-120); }
+.ds-metric__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px 8px; }
+.ds-metric--compact .ds-metric__list { row-gap: 8px; }
+.ds-metric__list li { display: flex; flex-direction: column; min-width: 0; margin: 0; }
+.ds-metric__value { font-size: 16px; line-height: 20px; font-weight: 500; color: var(--card-title); }
+.ds-metric--compact .ds-metric__value { font-size: 12px; line-height: 16px; }
+.ds-metric__value--positive { color: var(--metric-positive); }
+.ds-metric__value--negative { color: var(--metric-negative); }
+.ds-metric__desc { color: var(--metric-desc); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.ds-section-card { box-sizing: border-box; position: relative; display: flex; gap: 8px; align-items: flex-start; min-width: 304px; padding: 15px 39px 23px 15px; background: var(--card-bg); border: 1px solid var(--section-card-stroke); border-radius: var(--card-radius); font-family: var(--font-family-sans); transition: box-shadow .15s, border-color .15s; }
+.ds-section-card__icon { color: var(--color-gray-56); }
+.ds-section-card__text { padding-top: 8px; min-width: 0; flex: 1; }
+.ds-section-card__link { all: unset; display: block; font-size: 14px; line-height: 16px; font-weight: 500; color: var(--card-title); cursor: pointer; }
+.ds-section-card__link::after { content: ""; position: absolute; inset: -1px; border-radius: var(--card-radius); }
+.ds-section-card__link:focus-visible::after { outline: 2px solid var(--color-electric-indigo-080); outline-offset: 2px; }
+.ds-section-card__desc { margin: 8px 0 0; font-size: 12px; line-height: 16px; color: var(--metric-desc); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ds-section-card__info { position: absolute; z-index: 1; right: 11px; bottom: 11px; width: 24px; height: 24px; }
+.ds-section-card:is(:hover, .is-hover):not(.is-disabled) { border-color: var(--section-card-stroke-hover); box-shadow: var(--section-card-shadow-hover); }
+.ds-section-card.is-focus .ds-section-card__link::after { outline: 2px solid var(--color-electric-indigo-080); outline-offset: 2px; }
+.ds-section-card.is-disabled { background: var(--section-card-disabled); }
+.ds-section-card.is-disabled :is(.ds-section-card__icon, .ds-section-card__link, .ds-section-card__desc, .ds-section-card__info) { color: var(--color-gray-32); cursor: not-allowed; }

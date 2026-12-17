@@ -1,0 +1,106 @@
+/* Data — Table, Status, Pagination, Charts. From the Figma "Tables" and "Charts" pages. */
+:root {
+  --cell-divider: var(--color-gray-80-alpha-08);       /* Cell/Divider */
+  --cell-hover: #5433eb0a;                             /* Cell/Hover: Electric Indigo 080 at 4% */
+  --cell-highlight: #5433eb14;                         /* Electric Indigo 080 at 8%. Figma uses the old pink at 4% */
+  --cell-category: #f7f7f7;                            /* Gray-80 at 4% on white */
+  --cell-edit: var(--color-electric-indigo-080);       /* Cell/Inline Edit */
+  --status-positive-bg: var(--color-leaf-green-020);
+  --status-positive-text: #006600;                     /* Leaf Green 100 is only 4:1 on this background */
+  --status-negative-bg: var(--color-red-blaze-020);
+  --status-negative-text: var(--color-red-blaze-100);
+  --status-inactive-bg: #e1e1e1;                       /* hard-coded in Figma — not a token */
+  --status-inactive-text: var(--color-gray-80);
+  /* Chart colours in a fixed order. Checked for colour blindness: neighbours stay different. */
+  --chart-1: var(--color-electric-indigo-080);
+  --chart-2: var(--color-sun-orange-100);
+  --chart-3: var(--color-leaf-green-100);
+  --chart-4: var(--color-sky-blue-100);
+  --chart-5: var(--color-floral-purple-080);
+  --chart-grid: var(--color-gray-08);
+  --chart-axis: var(--color-gray-56);                  /* Figma uses #999999 (2.8:1) */
+  --chip-bg: #f9f9fa;                                  /* hard-coded in Figma — not a token */
+  --chip-stroke: #c5c7cf;                              /* hard-coded in Figma — not a token */
+  --chip-hover: #f3f3f3;                               /* hard-coded in Figma — not a token */
+}
+.ds-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ds-table-wrap { overflow-x: auto; position: relative; font-family: var(--font-family-sans); }
+.ds-table-wrap:focus-visible { outline: 2px solid var(--color-electric-indigo-080); outline-offset: -2px; }
+.ds-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12px; line-height: 16px; color: var(--color-gray-96); margin: 0; }
+.ds-table :is(th, td) { box-sizing: border-box; height: 33px; padding: 8px; text-align: left; vertical-align: middle; font-weight: 400; white-space: nowrap; border: 0; border-right: 1px solid var(--cell-divider); border-bottom: 1px solid var(--cell-divider); background: var(--color-base-white); }
+.ds-table :is(th, td):last-child { border-right: 0; }
+.ds-table tbody:last-child tr:last-child td, .ds-table tfoot td { border-bottom: 0; }
+.ds-table thead th { font-weight: 500; border-bottom-width: 2px; }
+.ds-table thead th:hover { background: var(--cell-category); }
+.ds-table__head { display: flex; align-items: center; gap: 4px; }
+.ds-table__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ds-table__tool { all: unset; display: inline-flex; width: 16px; height: 16px; border-radius: 4px; color: var(--color-gray-56); cursor: pointer; position: relative; overflow: visible; }
+.ds-table__tool::after { content: ""; position: absolute; inset: -4px -2px; }
+.ds-table__tool:hover { color: var(--color-gray-96); }
+.ds-table__tool.is-on { color: var(--color-electric-indigo-080); }
+.ds-table__tool:focus-visible, .ds-table__edit:focus-visible { outline: 2px solid var(--color-electric-indigo-080); outline-offset: 1px; border-radius: 2px; }
+.ds-table .ds-table__check { width: 33px; padding: 8px; }
+.ds-table :is(.ds-check, .ds-table__tool, .ds-status) { vertical-align: middle; }
+.ds-table :is(.ds-check, .ds-table__cell--center .ds-table__tool) { display: flex; width: 16px; margin: 0 auto; }
+.ds-table__cell--right { text-align: right !important; font-variant-numeric: tabular-nums; }
+.ds-table__cell--center { text-align: center !important; }
+.ds-table tbody tr:hover > td, .ds-table tr.is-hover > td { background: linear-gradient(var(--cell-hover), var(--cell-hover)), var(--color-base-white); }
+.ds-table tbody tr.is-selected > td { background: linear-gradient(var(--cell-hover), var(--cell-hover)), var(--color-base-white); }
+.ds-table tbody tr.is-highlighted > td { background: linear-gradient(var(--cell-highlight), var(--cell-highlight)), var(--color-base-white); font-weight: 600; }
+.ds-table .ds-table__group th { background: var(--cell-category); font-weight: 600; border-bottom-width: 2px; }
+.ds-table tfoot td { font-weight: 600; border-top: 2px solid var(--cell-divider); }
+.ds-table .ds-table__none td, .ds-table .ds-table__none:hover td { height: 168px; background: var(--color-base-white); }
+.ds-table a { color: var(--color-electric-indigo-080); font-weight: 500; text-decoration: underline; }
+.ds-table__edit { all: unset; display: block; width: 100%; cursor: text; }
+.ds-table td.is-editing { padding: 0; box-shadow: inset 0 0 0 2px var(--cell-edit); background: linear-gradient(var(--cell-hover), var(--cell-hover)), var(--color-base-white); }
+.ds-table__input { all: unset; box-sizing: border-box; width: 100%; padding: 8px; font: inherit; text-align: inherit; color: inherit; }
+.ds-table--sticky :is(thead th, tbody td, tfoot td):first-child { position: sticky; left: 0; z-index: 1; border-right: 2px solid var(--color-gray-24); }
+.ds-value--positive { color: var(--color-leaf-green-100); } .ds-value--negative { color: var(--color-red-blaze-080); }
+
+.ds-status { display: inline-flex; padding: 0 8px; border-radius: 16px; font-family: var(--font-family-sans); font-size: 12px; line-height: 16px; font-weight: 500; white-space: nowrap; }
+.ds-status--positive { background: var(--status-positive-bg); color: var(--status-positive-text); }
+.ds-status--negative { background: var(--status-negative-bg); color: var(--status-negative-text); }
+.ds-status--inactive { background: var(--status-inactive-bg); color: var(--status-inactive-text); }
+.ds-spark { display: block; width: 100%; min-width: 80px; height: 8px; overflow: visible; }
+.ds-spark--positive { color: var(--color-leaf-green-100); } .ds-spark--negative { color: var(--color-red-blaze-080); } .ds-spark--neutral { color: var(--color-electric-indigo-080); }
+
+.ds-pages { display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--font-family-sans); }
+.ds-page { all: unset; box-sizing: border-box; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--color-gray-56); cursor: pointer; }
+.ds-page:is(:hover, .is-hover):not(:disabled, .ds-page--gap) { background: var(--color-gray-80-alpha-08); color: var(--color-gray-96); }
+.ds-page[aria-current] { background: var(--color-gray-80-alpha-08); color: var(--color-gray-96); font-weight: 700; }
+.ds-page:focus-visible { outline: 2px solid var(--color-electric-indigo-080); outline-offset: 2px; }
+.ds-page:disabled { color: var(--color-gray-32); cursor: not-allowed; }
+.ds-page--gap { cursor: default; }
+
+.ds-chart { margin: 0; font-family: var(--font-family-sans); font-size: 12px; line-height: 16px; color: var(--color-gray-96); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.ds-chart__plot { position: relative; min-width: 0; }
+.ds-chart__plot svg { display: block; overflow: visible; }
+.ds-chart__grid { stroke: var(--chart-grid); shape-rendering: crispEdges; }
+.ds-chart__base { stroke: var(--color-gray-24); shape-rendering: crispEdges; }
+.ds-chart__cross { stroke: var(--color-gray-40); shape-rendering: crispEdges; }
+.ds-chart__band { fill: var(--color-gray-80-alpha-04); }
+.ds-chart__axis { fill: var(--chart-axis); font-size: 12px; font-variant-numeric: tabular-nums; }
+.ds-chart__name { fill: var(--color-gray-80); font-size: 12px; font-weight: 500; }
+.ds-chart__tip { position: absolute; z-index: 2; pointer-events: none; display: grid; gap: 4px; min-width: 120px; padding: 12px; border-radius: 8px; background: var(--color-gray-80); color: var(--color-gray-08); white-space: nowrap; }
+.ds-chart__tip b { font-weight: 500; color: var(--color-base-white); }
+.ds-chart__tip span { display: flex; align-items: center; gap: 8px; }
+.ds-chart__tip i { width: 10px; height: 10px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .7); }
+.ds-chart__tip em { margin-left: auto; padding-left: 12px; font-style: normal; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--color-base-white); }
+.ds-chart__data summary { display: inline-block; cursor: pointer; color: var(--color-gray-56); font-weight: 500; border-radius: 4px; }
+.ds-chart__data summary:hover { color: var(--color-gray-96); }
+.ds-chart__data summary:focus-visible { outline: 2px solid var(--color-electric-indigo-080); outline-offset: 2px; }
+.ds-chart__scroll { overflow: auto; max-height: 240px; margin-top: 8px; border: 1px solid var(--color-gray-08); border-radius: 8px; }
+.ds-chart__scroll table { width: 100%; margin: 0; border-collapse: collapse; font-size: 12px; line-height: 16px; }
+.ds-chart__scroll :is(th, td) { padding: 6px 8px; text-align: right; font-weight: 400; border: 0; border-bottom: 1px solid var(--cell-divider); background: none; font-variant-numeric: tabular-nums; }
+.ds-chart__scroll th { font-weight: 500; } .ds-chart__scroll tr > :first-child { text-align: left; }
+.ds-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.ds-chip { box-sizing: border-box; margin: 0; display: inline-flex; align-items: stretch; height: 26px; padding-right: 0; overflow: hidden; background: var(--chip-bg); border: 1px solid var(--chip-stroke); border-radius: 4px; font-family: var(--font-family-sans); font-size: 12px; line-height: 16px; }
+.ds-chip--m { height: 32px; padding-right: 4px; }
+.ds-chip:hover { background: var(--chip-hover); }
+.ds-chip__color { width: 8px; flex: none; }
+.ds-chip__label { align-self: center; padding: 0 8px; font-weight: 500; color: var(--color-gray-96); white-space: nowrap; }
+.ds-chip--m .ds-chip__label { padding-left: 12px; }
+.ds-chip__btn { all: unset; width: 24px; display: inline-flex; align-items: center; justify-content: center; color: var(--color-gray-56); cursor: pointer; border-radius: 4px; }
+.ds-chip__btn:hover { color: var(--color-gray-96); }
+.ds-chip__btn:focus-visible { outline: 2px solid var(--color-electric-indigo-080); outline-offset: -2px; }
+.ds-chip.is-hidden .ds-chip__label { color: var(--color-gray-56); text-decoration: line-through; }

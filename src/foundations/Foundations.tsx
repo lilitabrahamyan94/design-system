@@ -101,3 +101,27 @@ export function IconGallery() {
     </div>
   );
 }
+
+const SURFACES = [
+  ['Paper', '--color-base-white', '#FFFFFF', 'Cards, fields, popups'], ['Papyrus', '--color-gray-02', '#FAFAFA', 'Page background, secondary card header'],
+  ['Clay', '--color-gray-04', '#F5F5F5', 'Tabs, disabled cards'], ['Marble', '--color-gray-08', '#EBEBEB', 'Hover on Clay'], ['Amethyst', '--color-gray-80', '#333333', 'Tooltips and menus only'],
+];
+export function Surfaces() {
+  return (
+    <div className="fd"><div className="fd-grid">{SURFACES.map(([name, v, hex, use]) => (
+      <figure className="fd-sw" key={name}><div style={{ height: 80, background: `var(${v})`, borderBottom: '1px solid var(--color-gray-08)' }} /><figcaption><b>{name}</b><span className="fd-hex">{hex}</span><span className="fd-var">{v}</span><span>{use}</span></figcaption></figure>
+    ))}</div></div>
+  );
+}
+
+const SHADOWS = [
+  ['Flat', 'none', 'Cards in a page. Depth comes from the border.', 'none'], ['Hover', 'var(--section-card-shadow-hover)', 'Clickable cards under the pointer.', '0 2px 12px, black 8%'],
+  ['Dropdown', 'var(--date-shadow)', 'Date picker and other open lists.', '0 4px 24px, black 8%'], ['Popup', 'var(--modal-shadow)', 'Modal and alert dialog.', '0 0 32px, black 8%'],
+];
+export function ElevationSample() {
+  return (
+    <div className="fd"><div className="fd-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', background: 'var(--color-gray-02)', padding: 32, gap: 32, borderRadius: 8 }}>{SHADOWS.map(([name, shadow, use, spec]) => (
+      <div key={name} style={{ background: '#fff', border: '1px solid var(--color-gray-08)', borderRadius: 8, padding: 16, minHeight: 120, boxShadow: shadow, fontSize: 12, lineHeight: '16px', display: 'grid', gap: 4, alignContent: 'start' }}><b style={{ fontWeight: 500 }}>{name}</b><span className="fd-var">{spec}</span><span>{use}</span></div>
+    ))}</div></div>
+  );
+}
