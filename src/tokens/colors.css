@@ -25,6 +25,7 @@
   --color-sun-orange-040: #f9d2aa;
   --color-sun-orange-080: #f2a455;
   --color-sun-orange-100: #f08c29;
+  --color-sun-orange-120: #b25e00; /* Added for warning text (4.7:1 on white). Not in Figma yet */
   --color-sand-yellow-020: #fcf5d4;
   --color-sand-yellow-040: #faeaa9;
   --color-sand-yellow-060: #f5e17f;

@@ -25,6 +25,7 @@ export const colors = {
   'sun-orange.040': { css: 'var(--color-sun-orange-040)', hex: '#f9d2aa' },
   'sun-orange.080': { css: 'var(--color-sun-orange-080)', hex: '#f2a455' },
   'sun-orange.100': { css: 'var(--color-sun-orange-100)', hex: '#f08c29' },
+  'sun-orange.120': { css: 'var(--color-sun-orange-120)', hex: '#b25e00' },
   'sand-yellow.020': { css: 'var(--color-sand-yellow-020)', hex: '#fcf5d4' },
   'sand-yellow.040': { css: 'var(--color-sand-yellow-040)', hex: '#faeaa9' },
   'sand-yellow.060': { css: 'var(--color-sand-yellow-060)', hex: '#f5e17f' },

@@ -11,10 +11,10 @@ const meta = {
   parameters: { docs: { description: { component: notes('Lets users upload documents by drag and drop, or by browsing. Each file then shows its status: uploaded, in progress, success or error. `Uploader` is the drop zone, and `FileItem` is one file row.', {
     decisions: [
       '**File details are Gray-56** instead of Gray-40. Contrast went from 2.8:1 to 4.9:1.',
-      '**The uploader text uses tokens** (Gray-96 and Gray-48) instead of the hard-coded colours in Figma.',
+      '**The uploader text uses tokens** (Gray-96 and Gray-64) instead of the hard-coded colours in Figma. The hint now passes 4.5:1, also on hover.',
     ],
     issues: [
-      '**The uploader hint is 3.4:1**, and the file name in the error state is 4.0:1. Both need 4.5:1.',
+      '**The file name in the error state is 4.0:1.** It needs 4.5:1.',
       '**The remove icon is red in every state**, including success. Red usually means error, so a grey icon would be calmer.',
     ],
   }) } } },
