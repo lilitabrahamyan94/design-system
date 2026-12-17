@@ -18,22 +18,22 @@
   --tab-hover-bg: var(--color-gray-08);                   /* Surface/Marble */
   --tab-selected-bg: var(--color-base-white);             /* Surface/Paper */
   --tab-selected-stroke: var(--color-gray-08);
-  --tab-selected-label: var(--color-twilight-blue-080);
+  --tab-selected-label: var(--color-electric-indigo-080);
   --tab-disabled-label: var(--color-gray-32);             /* Text/Light Surface/Disabled */
-  --tab-focus: var(--color-twilight-blue-100);            /* "Twilight Blue 100" #0058A5 */
-  --tab-focus-bg: #006ece0a;                              /* "Twilight Blue 100 alpha 04" — actually 080 at 4% */
+  --tab-focus: var(--color-electric-indigo-100);            /* Electric Indigo 100 */
+  --tab-focus-bg: #5433eb0a;                              /* Electric Indigo 080 at 4% */
   --tab-arrow: var(--color-gray-40);
   --tab-arrow-disabled: var(--color-gray-16);
   /* Attach file */
   --upload-bg: var(--color-gray-80-alpha-04);             /* Attach/Uploader/Bacground */
   --upload-stroke: var(--color-gray-80-alpha-08);         /* Attach/Uploader/Stroke */
   --upload-hover: var(--color-gray-80-alpha-04);          /* Attach/Uploader/Hover (stacks on the background) */
-  --upload-icon: var(--color-twilight-blue-080);
+  --upload-icon: var(--color-electric-indigo-080);
   --upload-title: var(--color-gray-96);                   /* Figma uses pure #000 here */
   --upload-hint: var(--color-gray-64);                    /* Figma uses #8A8A8A here */
   --file-stroke: var(--color-gray-80-alpha-16);           /* Attach/Uploaded File/FIle Stroke */
   --file-hover: var(--color-gray-80-alpha-08);            /* Attach/Uploaded File/File Hover */
-  --file-name: var(--color-twilight-blue-080);
+  --file-name: var(--color-electric-indigo-080);
   --file-meta: var(--color-gray-56);                      /* Text/Light Surface/Tertiary */
   --file-success: var(--color-leaf-green-100);
   --file-remove: var(--color-red-blaze-080);
@@ -41,12 +41,12 @@
   --file-error-stroke: #e81a1a29;                         /* Attach/Uploaded File/Error Stroke */
   --file-error-hover: #e81a1a14;                          /* Attach/Uploaded File/Error Hover */
   --file-error-text: var(--color-red-blaze-080);          /* Text/Light Surface/Error */
-  --file-progress: var(--color-twilight-blue-080);
+  --file-progress: var(--color-electric-indigo-080);
   /* Radio + Checkbox */
   --choice-bg: var(--color-base-white);
   --choice-stroke: var(--color-gray-24);                  /* RadioButton/Stroke, Checkbox/Stroke #C2C2C2 */
   --choice-hover: var(--color-gray-80-alpha-16);          /* RadioButton/Background Hover, Checkbox/Background Hover */
-  --choice-mark: var(--color-twilight-blue-080);          /* RadioButton/Icon, Checkbox/Icon */
+  --choice-mark: var(--color-electric-indigo-080);          /* RadioButton/Icon, Checkbox/Icon */
   --choice-mark-disabled: var(--color-gray-48);           /* …/Icon Disabled #858585 */
   --radio-disabled-bg: var(--color-gray-80-alpha-32);     /* RadioButton/Background Disabled */
   --check-disabled-bg: var(--color-gray-80-alpha-08);     /* Checkbox/Background Disabled */
@@ -58,10 +58,10 @@
   --date-shadow: 0 4px 24px rgba(0, 0, 0, .08);           /* Shadow for Dropdowns */
   --date-weekday: var(--color-gray-56);
   --date-day: var(--color-gray-96);
-  --date-selected-bg: var(--color-twilight-blue-080);
-  --date-selected-ring: #006ece29;                        /* "Twilight Blue 100 alpha 16" */
+  --date-selected-bg: var(--color-electric-indigo-080);
+  --date-selected-ring: #5433eb29;                        /* Electric Indigo 080 at 16% */
   --date-selected-label: var(--color-base-white);            /* Text/Dark Surface/Primary #EBEBEB */
-  --date-range-bg: #006ece14;                             /* "Twilight Blue 100 alpha 08" */
+  --date-range-bg: #5433eb14;                             /* Electric Indigo 080 at 8% */
 }
 
 .ds-toggle, .ds-radio, .ds-check, .ds-tabs, .ds-upload, .ds-file, .ds-date { font-family: var(--font-family-sans); font-size: 12px; line-height: 16px; box-sizing: border-box; }

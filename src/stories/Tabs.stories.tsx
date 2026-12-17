@@ -23,7 +23,7 @@ const meta: Meta<Args> = {
   render: ({ count, withPanel, disabledLast, ...args }) => <Tabs key={`${count}-${args.variant}`} {...args} items={tabs(count, withPanel, disabledLast)} defaultValue="t1" />,
   parameters: { docs: { description: { component: notes('Tabs group information into sections, so users can switch between them without leaving the page. All tabs should hold the same kind of content. Use tabs when there are more than 2 groups.\n\n**Built in** sits inside a popup or card. **Solo** stands on its own. Up to 8 tabs share the width equally. With more, tabs get a fixed width and scroll with arrows. **Keyboard:** ←/→, Home, End.', {
     decisions: [
-      '**The focus state uses two blues:** Twilight Blue 100 for the border, and Twilight Blue 080 at 4% for the background.',
+      '**The focus state uses two shades:** Electric Indigo 100 for the border, and Electric Indigo 080 at 4% for the background.',
     ],
   }) } } },
 };
