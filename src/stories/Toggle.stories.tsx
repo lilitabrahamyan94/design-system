@@ -8,10 +8,12 @@ const meta = {
   args: { label: 'Label', defaultChecked: false, disabled: false, className: 'default' },
   argTypes: { className: stateControl(['hover']), defaultChecked: { name: 'on' } },
   render: args => <Toggle key={String(args.defaultChecked)} {...args} />,
-  parameters: { docs: { description: { component: notes('Use a switch to change a setting or a standalone option. It makes a binary choice, like on and off. The change applies immediately, with no Save button. It is a real checkbox with `role="switch"`.', [
-    '**The active green is not in the palette.** Active #82BF00, hover #6B9C00 and active disabled #ABABAB are hard-coded. Leaf Green 080 is the nearest token.',
-    '**The inactive disabled toggle is darker than the enabled one** (track and knob are #333 at 48%). Disabled should look lighter.',
-  ]) } } },
+  parameters: { docs: { description: { component: notes('Use a switch to change a setting or a standalone option. It makes a binary choice, like on and off. The change applies immediately, with no Save button. It is a real checkbox with `role="switch"`.', {
+    issues: [
+      '**The active green is not in the palette.** It is hard-coded. Leaf Green 080 is the nearest token.',
+      '**The inactive disabled toggle is darker than the enabled one.** Disabled should look lighter.',
+    ],
+  }) } } },
 } satisfies Meta<typeof Toggle>;
 export default meta;
 type Story = StoryObj<typeof meta>;

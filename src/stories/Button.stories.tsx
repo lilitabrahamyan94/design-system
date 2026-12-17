@@ -15,12 +15,14 @@ const meta = {
     block: { name: 'block (centered)' },
   },
   parameters: {
-    docs: { description: { component: notes('Buttons trigger an operation. Choose the type by how important the action is: **Primary** once per view, **Secondary** for other actions, **Tertiary** for low-emphasis actions.\n\n**Label dependent** buttons fit their label and can have a nested option (`menu`). **Centered** buttons (`block`) fill their container.', [
-      '**Focus ring is too faint.** Primary uses #006ECE at 16% (about 1.2:1 on white), and Secondary and Tertiary use 32%. WCAG 2.2 asks for 3:1.',
-      '**Tertiary hover and click look the same.** Both are hard-coded #185284, not a token.',
-      'The Figma component has a **Dark surface mode** that is not documented yet.',
-      'Variable name typos: "Tertirary", "Backgroung".',
-    ]) } },
+    docs: { description: { component: notes('Buttons trigger an operation. Choose the type by how important the action is: **Primary** once per view, **Secondary** for other actions, **Tertiary** for low-emphasis actions.\n\n**Label dependent** buttons fit their label and can have a nested option (`menu`). **Centered** buttons (`block`) fill their container.', {
+    issues: [
+      '**Focus ring is below 3:1.** It is 1.2:1 on Primary, and 1.6:1 on Secondary and Tertiary. WCAG 2.2 asks for 3:1.',
+      '**Secondary label is below 4.5:1 on hover and click** (4.3:1 and 3.7:1).',
+      '**Tertiary looks the same on hover and click.** It needs a separate click colour.',
+      '**Dark surface mode** is in Figma, but not in code yet.',
+    ],
+  }) } },
   },
   decorators: [(S, c) => c.args.block ? <div style={{ width: 280 }}><S /></div> : <S />],
 } satisfies Meta<typeof Button>;

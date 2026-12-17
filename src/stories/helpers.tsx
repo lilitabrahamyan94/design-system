@@ -16,9 +16,12 @@ export function StateTable({ cols, rows }: { cols: string[]; rows: Array<{ label
   );
 }
 const inline = (t: string) => t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`(.+?)`/g, '<code>$1</code>');
-/** Component description plus a yellow "Notes from Figma" callout (open issues found in the Figma file). */
-export const notes = (title: string, items: string[]) =>
-  `${title}\n\n<div class="figma-notes"><p class="figma-notes__title">Notes from Figma</p><ul>${items.map(i => `<li>${inline(i)}</li>`).join('')}</ul></div>`;
+/** Component description plus a yellow callout with the design decisions and the known issues. */
+export const notes = (description: string, { decisions = [], issues = [] }: { decisions?: string[]; issues?: string[] }) => {
+  const list = (heading: string, items: string[]) => items.length
+    ? `<p class="figma-notes__title">${heading}</p><ul>${items.map(i => `<li>${inline(i)}</li>`).join('')}</ul>` : '';
+  return `${description}\n\n<div class="figma-notes">${list('Design decisions', decisions)}${list('Known issues', issues)}</div>`;
+};
 
 /**
  * "State" dropdown for the Playground. It drives the component's className,

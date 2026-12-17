@@ -9,10 +9,14 @@ const meta = {
   args: { label: 'Label', defaultChecked: false, indeterminate: false, disabled: false, className: 'default' },
   argTypes: { className: stateControl(['hover']), defaultChecked: { name: 'checked' }, indeterminate: { name: 'partly selected' } },
   render: args => <Checkbox key={String(args.defaultChecked)} {...args} />,
-  parameters: { docs: { description: { component: notes('Use checkboxes to pick any number of options, or to confirm a single statement. `indeterminate` shows the dash for a select-all checkbox when only some items are selected.', [
-    '**The checked stroke is hard-coded #D4D4D4**, not the Checkbox/Stroke token (#C2C2C2).',
-    'The partly-selected row is labelled "Unchecked Enabled" in Figma.',
-  ]) } } },
+  parameters: { docs: { description: { component: notes('Use checkboxes to pick any number of options, or to confirm a single statement. `indeterminate` shows the dash for a select-all checkbox when only some items are selected.', {
+    decisions: [
+      '**The checked border uses the Checkbox/Stroke token** (#C2C2C2), the same as the unchecked one. Figma has a separate hard-coded grey.',
+    ],
+    issues: [
+      '**The border is 1.8:1 on white.** WCAG asks for 3:1 for control borders.',
+    ],
+  }) } } },
 } satisfies Meta<typeof Checkbox>;
 export default meta;
 type Story = StoryObj<typeof meta>;
