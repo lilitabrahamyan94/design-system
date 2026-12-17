@@ -2,7 +2,7 @@
    Needs colors.css + typography.css. Component tokens map 1:1 to Figma "Field/…", "Dropdown Field/…" and "Label/…" variables. */
 :root {
   --field-bg: var(--color-base-white);                          /* Field/Background */
-  --field-bg-readonly: var(--color-gray-08);                    /* Field/Background Disabled — used by Read-only in Figma */
+  --field-bg-readonly: var(--color-gray-04);                    /* Field/Background Disabled — used by Read-only in Figma */
   --field-stroke: var(--color-gray-24);                         /* Field/Stroke #C2C2C2 */
   --field-stroke-hover: var(--color-gray-32);                   /* Field/Stroke Hover #ADADAD */
   --field-stroke-focus: var(--color-twilight-blue-080);         /* Field/Stroke Focused #006ECE */
@@ -12,11 +12,11 @@
   --field-label-disabled: var(--color-gray-32);                 /* Field/Label Disabled */
   --field-value: var(--color-gray-96);                          /* Field/Value */
   --field-value-readonly: var(--color-gray-56);                 /* Field/Read-Only Value */
-  --field-muted: var(--color-gray-40);                          /* Field/Default Prefix Suffix Placeholder #999 */
+  --field-muted: var(--color-gray-56);                          /* Field/Default Prefix Suffix Placeholder #999 */
   --field-disabled-text: var(--color-gray-24);                  /* Field/Disabled Prefix Suffix Placeholder Value */
   --field-icon: var(--color-gray-32);                           /* Field/Icons #ADADAD */
   --field-icon-disabled: var(--color-gray-16);                  /* Field/Icons Disabled */
-  --field-counter: var(--color-gray-40);                        /* Field/Symbol Counter */
+  --field-counter: var(--color-gray-56);                        /* Field/Symbol Counter */
   --field-counter-disabled: var(--color-gray-24);               /* Field/Disabled Symbol Counter */
   --field-msg-info: var(--color-twilight-blue-080);             /* Field/Messages/Message Info */
   --field-msg-success: var(--color-leaf-green-080);             /* Field/Messages/Message Success */
@@ -34,10 +34,10 @@
   /* Chip ("Label" in Figma) */
   --chip-bg: var(--color-twilight-blue-020);                    /* Label/Default Background #BFDBF3 */
   --chip-stroke: var(--color-twilight-blue-040);
-  --chip-label: var(--color-twilight-blue-080);                 /* Label/Default Label */
+  --chip-label: var(--color-twilight-blue-100);                 /* Label/Default Label */
   --chip-readonly-bg: var(--color-gray-16);                     /* Label/Read-Only Background */
   --chip-readonly-stroke: var(--color-gray-32);
-  --chip-readonly-label: var(--color-gray-48);                  /* Label/Read-Only Label #858585 */
+  --chip-readonly-label: var(--color-gray-64);                  /* Label/Read-Only Label #858585 */
 }
 
 .field { display: flex; flex-direction: column; width: 100%; min-width: 0; font-family: var(--font-family-sans); position: relative; }

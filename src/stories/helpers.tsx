@@ -5,7 +5,7 @@ export function StateTable({ cols, rows }: { cols: string[]; rows: Array<{ label
   return (
     <div style={{ overflowX: 'auto' }}>
       <table style={{ borderCollapse: 'collapse', fontFamily: 'var(--font-family-sans)', fontSize: 12 }}>
-        <thead><tr><th />{cols.map(c => <th key={c} style={{ textAlign: 'left', fontWeight: 500, color: 'var(--color-gray-56)', fontSize: 11, padding: '6px 14px' }}>{c}</th>)}</tr></thead>
+        <thead><tr><td />{cols.map(c => <th key={c} style={{ textAlign: 'left', fontWeight: 500, color: 'var(--color-gray-56)', fontSize: 11, padding: '6px 14px' }}>{c}</th>)}</tr></thead>
         <tbody>{rows.map(r => (
           <tr key={r.label} style={{ borderTop: '1px solid var(--color-gray-08)' }}>
             <th style={{ textAlign: 'left', fontWeight: 500, padding: '12px 14px 12px 0', whiteSpace: 'nowrap' }}>{r.label}</th>
