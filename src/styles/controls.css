@@ -34,7 +34,7 @@
   --file-stroke: var(--color-gray-80-alpha-16);           /* Attach/Uploaded File/FIle Stroke */
   --file-hover: var(--color-gray-80-alpha-08);            /* Attach/Uploaded File/File Hover */
   --file-name: var(--color-twilight-blue-080);
-  --file-meta: var(--color-gray-40);                      /* Text/Light Surface/Tertiary */
+  --file-meta: var(--color-gray-56);                      /* Text/Light Surface/Tertiary */
   --file-success: var(--color-leaf-green-100);
   --file-remove: var(--color-red-blaze-080);
   --file-error-bg: #e81a1a14;                             /* Attach/Uploaded File/Error Background */
@@ -56,11 +56,11 @@
   --date-bg: var(--color-base-white);
   --date-stroke: var(--color-gray-16);                    /* Dropdown Field/Stroke */
   --date-shadow: 0 4px 24px rgba(0, 0, 0, .08);           /* Shadow for Dropdowns */
-  --date-weekday: var(--color-gray-40);
+  --date-weekday: var(--color-gray-56);
   --date-day: var(--color-gray-96);
   --date-selected-bg: var(--color-twilight-blue-080);
   --date-selected-ring: #006ece29;                        /* "Twilight Blue 100 alpha 16" */
-  --date-selected-label: var(--color-gray-08);            /* Text/Dark Surface/Primary #EBEBEB */
+  --date-selected-label: var(--color-base-white);            /* Text/Dark Surface/Primary #EBEBEB */
   --date-range-bg: #006ece14;                             /* "Twilight Blue 100 alpha 08" */
 }
 
