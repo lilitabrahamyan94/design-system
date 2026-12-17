@@ -5,7 +5,7 @@
   --field-bg-readonly: var(--color-gray-04);                    /* Field/Background Disabled — used by Read-only in Figma */
   --field-stroke: var(--color-gray-24);                         /* Field/Stroke #C2C2C2 */
   --field-stroke-hover: var(--color-gray-32);                   /* Field/Stroke Hover #ADADAD */
-  --field-stroke-focus: var(--color-twilight-blue-080);         /* Field/Stroke Focused #006ECE */
+  --field-stroke-focus: var(--color-electric-indigo-080);         /* Field/Stroke Focused */
   --field-stroke-error: var(--color-red-blaze-080);             /* Field/Stroke Error #E81A1A */
   --field-stroke-disabled: var(--color-gray-16);                /* Field/Stroke Disabled #D6D6D6 */
   --field-label: var(--color-gray-96);                          /* Field/Label Default */
@@ -18,7 +18,7 @@
   --field-icon-disabled: var(--color-gray-16);                  /* Field/Icons Disabled */
   --field-counter: var(--color-gray-56);                        /* Field/Symbol Counter */
   --field-counter-disabled: var(--color-gray-24);               /* Field/Disabled Symbol Counter */
-  --field-msg-info: var(--color-twilight-blue-080);             /* Field/Messages/Message Info */
+  --field-msg-info: var(--color-electric-indigo-080);             /* Field/Messages/Message Info */
   --field-msg-success: var(--color-leaf-green-100);             /* Field/Messages/Message Success. Figma uses 080, 3.2:1 */
   --field-msg-error: var(--color-red-blaze-080);                /* Field/Messages/Message Error */
   --field-msg-warning: var(--color-sun-orange-120);             /* Field/Messages/Message Warning. Figma uses 080, 2.1:1 */
@@ -28,13 +28,13 @@
   --dropdown-stroke: var(--color-gray-16);                      /* Dropdown Field/Stroke */
   --dropdown-divider: var(--color-gray-08);                     /* Dropdown Field/Divider */
   --dropdown-item: var(--color-gray-56);                        /* Dropdown Field/Item Label Default */
-  --dropdown-item-selected: var(--color-twilight-blue-080);     /* Dropdown Field/Item Label Selected */
+  --dropdown-item-selected: var(--color-electric-indigo-080);     /* Dropdown Field/Item Label Selected */
   --dropdown-item-selected-bg: var(--color-gray-80-alpha-08);
   --dropdown-shadow: 0 4px 24px rgba(0, 0, 0, .08);             /* Shadow for Dropdowns */
   /* Chip ("Label" in Figma) */
-  --chip-bg: var(--color-twilight-blue-020);                    /* Label/Default Background #BFDBF3 */
-  --chip-stroke: var(--color-twilight-blue-040);
-  --chip-label: var(--color-twilight-blue-100);                 /* Label/Default Label */
+  --chip-bg: var(--color-electric-indigo-020);                    /* Label/Default Background */
+  --chip-stroke: var(--color-electric-indigo-040);
+  --chip-label: var(--color-electric-indigo-100);                 /* Label/Default Label */
   --chip-readonly-bg: var(--color-gray-16);                     /* Label/Read-Only Background */
   --chip-readonly-stroke: var(--color-gray-32);
   --chip-readonly-label: var(--color-gray-64);                  /* Label/Read-Only Label #858585 */

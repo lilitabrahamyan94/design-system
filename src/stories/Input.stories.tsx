@@ -23,7 +23,7 @@ const meta = {
     ],
     issues: [
       '**Focus is only a 1px colour change**, which is easy to miss next to Hover.',
-      '**Disabled fields still show a blue info message.** It should look disabled too.',
+      '**Disabled fields still show a coloured info message.** It should look disabled too.',
     ],
   }) } } },
 } satisfies Meta<typeof Input>;

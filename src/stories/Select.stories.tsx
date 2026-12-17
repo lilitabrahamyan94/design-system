@@ -17,7 +17,7 @@ const meta = {
   decorators: [(S, c) => c.parameters.fullWidth ? <S /> : <div style={{ width: 240, minHeight: 330 }}><S /></div>],
   parameters: { docs: { description: { component: notes('Select picks one option (with a clear button) or several (shown as removable labels) from a fixed list.\n\n**Keyboard:** ↓/↑ open and move, Enter or Space picks, Esc closes, Backspace removes the last label in multi-select.', {
     decisions: [
-      '**Labels in multi-select use Twilight Blue 100 text** instead of Twilight Blue 080. Contrast went from 3.6:1 to 5.0:1.',
+      '**Labels in multi-select use Electric Indigo 100 text**, the darkest shade. Contrast is 6.0:1.',
       '**Read-only labels use Gray-64 text** instead of Gray-48. Contrast went from 2.5:1 to 4.6:1.',
       '**The chevron uses a palette grey** (Gray-56). Figma has an off-palette one.',
     ],

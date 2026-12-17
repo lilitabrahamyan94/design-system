@@ -11,7 +11,7 @@ const meta = {
   parameters: { docs: { description: { component: notes('Pick a single date, or a range across two months. In range mode, the first click sets the start and the second sets the end.', {
     decisions: [
       '**Weekday names are Gray-56** instead of Gray-40. Contrast went from 2.8:1 to 4.9:1.',
-      '**The selected date is white** instead of Gray-08. Contrast went from 4.3:1 to 5.1:1.',
+      '**The selected date is white** instead of Gray-08. Contrast went from 4.3:1 to 6.9:1.',
     ],
   }) } } },
 } satisfies Meta<typeof DatePicker>;
