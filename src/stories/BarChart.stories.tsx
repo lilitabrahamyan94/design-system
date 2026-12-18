@@ -18,19 +18,12 @@ const meta: Meta<Args> = {
   args: { label: 'Sales by month', labels: months, series: [], count: 3, mode: 'grouped', orientation: 'vertical', height: 200, format: money },
   argTypes: { mode: { control: 'inline-radio', options: ['grouped', 'stacked'] }, orientation: { control: 'inline-radio', options: ['vertical', 'horizontal'] }, count: { name: 'number of series', control: { type: 'range', min: 1, max: 5, step: 1 }, table: { category: 'Preview' } }, height: { control: { type: 'range', min: 120, max: 400, step: 20 } }, series: { table: { disable: true } }, labels: { control: false }, format: { control: false } },
   render: ({ count, ...a }) => <div style={{ maxWidth: 800 }}><Card variant="secondary" title="Sales by month"><BarChart {...a} series={all.slice(0, count)} /></Card></div>,
-  parameters: { docs: { description: { component: notes('Compares amounts. **Grouped** bars compare series side by side. **Stacked** bars show the parts of a whole. **Horizontal** bars work best for rankings and long names.\n\nThe legend chips are also a component: `ChartLegend`. They come in two sizes, and can hide or remove a series.', {
-    decisions: [
-      '**Bars always start at 0.** A cut axis makes small differences look big.',
-      '**There is a 2px gap between neighbours,** so colours don\'t touch.',
-      '**Colours are the same as in the Line Chart,** in the same order.',
-    ],
-    issues: ['**Sun Orange and Sky Blue are below 3:1 on white.** The legend and the data table make up for it.'],
-  }) } } },
+  parameters: { docs: { description: { component: notes('Compares amounts. **Grouped** bars compare series side by side. **Stacked** bars show the parts of a whole. **Horizontal** bars work best for rankings and long names.\n\nThe legend chips are also a component: `ChartLegend`. They come in two sizes, and can hide or remove a series.', 'BarChart') } } },
 };
 export default meta;
 type Story = StoryObj<Args>;
 
-export const Playground: Story = {};
+export const Playground: Story = { parameters: { layout: 'centered' } };
 
 function Legend() {
   const [hidden, setHidden] = useState(['Stores']);
@@ -42,7 +35,7 @@ function Legend() {
   ] }))} />;
 }
 export const AllStates: Story = {
-  name: 'All states', parameters: { controls: { disable: true } },
+  name: 'All states', tags: ['!dev'], parameters: { controls: { disable: true } },
   render: () => <>
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(440px, 1fr))', gap: 24 }}>
       <Card variant="secondary" title="Single"><BarChart label="Single" labels={months} series={all.slice(0, 1)} format={money} height={160} /></Card>

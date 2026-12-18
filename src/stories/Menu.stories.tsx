@@ -13,17 +13,12 @@ const meta = {
   component: Menu,
   args: { items, label: 'Report actions' },
   argTypes: { items: { control: 'object' } },
-  parameters: { docs: { description: { component: notes('The list of actions that opens from a button or a split button. Called "Button Dropdown" in Figma. Use groups when there are more than 5 or 6 actions. For choosing a value in a form, use Select.\n\n**Keyboard:** ↑/↓, Home, End, Enter. Esc closes.', {
-    decisions: [
-      '**The selected item is Electric Indigo 020.** Figma uses the old light blue.',
-      '**Group names are #ADADAD.** Figma uses #707070, which is 2.6:1 on the dark surface.',
-    ],
-  }) } } },
+  parameters: { docs: { description: { component: notes('The list of actions that opens from a button or a split button. Called "Button Dropdown" in Figma. Use groups when there are more than 5 or 6 actions. For choosing a value in a form, use Select.\n\n**Keyboard:** ↑/↓, Home, End, Enter. Esc closes.', 'Menu') } } },
 } satisfies Meta<typeof Menu>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Playground: Story = {};
+export const Playground: Story = { parameters: { layout: 'centered' } };
 
 function Live() {
   const [open, setOpen] = useState(false);
@@ -36,7 +31,7 @@ function Live() {
 }
 const langs: MenuItem[] = [{ id: 'en', label: 'English', selected: true }, { id: 'hy', label: 'Armenian', selected: false }, { id: 'ru', label: 'Russian', selected: false }];
 export const AllStates: Story = {
-  name: 'All states', parameters: { controls: { disable: true } },
+  name: 'All states', tags: ['!dev'], parameters: { controls: { disable: true } },
   render: () => <div style={{ display: 'flex', gap: 32, flexWrap: 'wrap', alignItems: 'flex-start' }}>
     <Menu items={items} label="Actions" /><Menu items={langs} label="Language" />
     <div><h3 style={{ font: '500 14px var(--font-family-sans)', margin: '0 0 12px' }}>Try it: press the arrow</h3><Live /></div>
