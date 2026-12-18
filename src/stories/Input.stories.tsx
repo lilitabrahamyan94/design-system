@@ -15,26 +15,16 @@ const meta = {
   // remount when args change, so defaultValue and the counter update live
   render: args => <Input key={String(args.defaultValue)} {...args} error={args.error || undefined} />,
   decorators: [(S, c) => c.parameters.fullWidth ? <S /> : <div style={{ width: 240 }}><S /></div>],
-  parameters: { docs: { description: { component: notes('Input takes a single line of text or numbers, like a name, email or password. It uses a real `<input>`, so all native attributes work (`type`, `inputMode`, `autoComplete`...).\n\n**Anatomy:** asterisk (required) · label · field description (info icon) · leading icon · prefix/suffix · placeholder · value · assistive message · symbol counter.', {
-    decisions: [
-      '**Placeholder, prefix, suffix and counter are Gray-56** instead of Gray-40. Contrast went from 2.8:1 to 4.9:1.',
-      '**The Read-only background is Gray-04** instead of Gray-08, so grey text on it passes 4.5:1.',
-      '**Success and Warning messages use darker colours**, Leaf Green 100 and Sun Orange 120. Contrast went from 3.2:1 to 5.0:1, and from 2.1:1 to 4.7:1.',
-    ],
-    issues: [
-      '**Focus is only a 1px colour change**, which is easy to miss next to Hover.',
-      '**Disabled fields still show a coloured info message.** It should look disabled too.',
-    ],
-  }) } } },
+  parameters: { docs: { description: { component: notes('Input takes a single line of text or numbers, like a name, email or password. It uses a real `<input>`, so all native attributes work (`type`, `inputMode`, `autoComplete`...).\n\n**Anatomy:** asterisk (required) · label · field description (info icon) · leading icon · prefix/suffix · placeholder · value · assistive message · symbol counter.', 'Input') } } },
 } satisfies Meta<typeof Input>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Playground: Story = {};
+export const Playground: Story = { parameters: { layout: 'centered' } };
 
 const STATES: Array<[string, string]> = [['', 'Default'], ['is-hover', 'Hover'], ['is-focus', 'Focused'], ['error', 'Error'], ['disabled', 'Disabled'], ['readonly', 'Read-only']];
 export const AllStates: Story = {
-  name: 'All states',
+  name: 'All states', tags: ['!dev'],
   parameters: { controls: { disable: true }, fullWidth: true },
   render: () => <>
     <StateTable cols={['No value entered', 'Value entered']} rows={STATES.map(([st, l]) => ({ label: l, cells: [false, true].map(v => (

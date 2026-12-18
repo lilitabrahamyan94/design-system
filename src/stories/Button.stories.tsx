@@ -15,23 +15,14 @@ const meta = {
     block: { name: 'block (centered)' },
   },
   parameters: {
-    docs: { description: { component: notes('Buttons trigger an operation. Choose the type by how important the action is: **Primary** once per view, **Secondary** for other actions, **Tertiary** for low-emphasis actions.\n\n**Label dependent** buttons fit their label and can have a nested option (`menu`). **Centered** buttons (`block`) fill their container.', {
-    decisions: [
-      '**The focus ring is solid Electric Indigo 080 with a 2px gap.** The first version was a semi-transparent blue. Contrast went from 1.2:1 and 1.6:1 to 6.9:1.',
-    ],
-    issues: [
-      '**Secondary label is below 4.5:1 on hover and click** (4.3:1 and 3.7:1).',
-      '**Tertiary looks the same on hover and click.** It needs a separate click colour.',
-      '**Dark surface mode** is in Figma, but not in code yet.',
-    ],
-  }) } },
+    docs: { description: { component: notes('Buttons trigger an operation. Choose the type by how important the action is: **Primary** once per view, **Secondary** for other actions, **Tertiary** for low-emphasis actions.\n\n**Label dependent** buttons fit their label and can have a nested option (`menu`). **Centered** buttons (`block`) fill their container.', 'Button') } },
   },
   decorators: [(S, c) => c.args.block ? <div style={{ width: 280 }}><S /></div> : <S />],
 } satisfies Meta<typeof Button>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Playground: Story = {};
+export const Playground: Story = { parameters: { layout: 'centered' } };
 
 const STATES = [['', 'Default'], ['is-hover', 'Hover'], ['is-active', 'Click Response'], ['disabled', 'Disabled'], ['is-focus', 'Focused']] as const;
 const matrix = (extra: { menu?: boolean; block?: boolean }) => (['m', 's'] as const).map(size => (
@@ -44,7 +35,7 @@ const matrix = (extra: { menu?: boolean; block?: boolean }) => (['m', 's'] as co
   </div>
 ));
 export const AllStates: Story = {
-  name: 'All states',
+  name: 'All states', tags: ['!dev'],
   render: () => <><h3 style={{ font: '500 14px var(--font-family-sans)' }}>Label dependent</h3>{matrix({ menu: true })}<h3 style={{ font: '500 14px var(--font-family-sans)' }}>Centered</h3>{matrix({ block: true })}</>,
   parameters: { controls: { disable: true } },
 };

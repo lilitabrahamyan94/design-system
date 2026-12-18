@@ -15,24 +15,15 @@ const meta = {
   render: args => <Select key={`${args.multiple}-${args.defaultOpen}`} {...args} error={args.error || undefined}
     defaultValue={args.multiple ? ['Weekly', 'Monthly'] : 'Quarterly'} />,
   decorators: [(S, c) => c.parameters.fullWidth ? <S /> : <div style={{ width: 240, minHeight: 330 }}><S /></div>],
-  parameters: { docs: { description: { component: notes('Select picks one option (with a clear button) or several (shown as removable labels) from a fixed list.\n\n**Keyboard:** ↓/↑ open and move, Enter or Space picks, Esc closes, Backspace removes the last label in multi-select.', {
-    decisions: [
-      '**Labels in multi-select use Electric Indigo 100 text**, the darkest shade. Contrast is 6.0:1.',
-      '**Read-only labels use Gray-64 text** instead of Gray-48. Contrast went from 2.5:1 to 4.6:1.',
-      '**The chevron uses a palette grey** (Gray-56). Figma has an off-palette one.',
-    ],
-    issues: [
-      '**Selected items use Inter Bold (700)**, which is not in the type scale (400, 500 and 600).',
-    ],
-  }) } } },
+  parameters: { docs: { description: { component: notes('Select picks one option (with a clear button) or several (shown as removable labels) from a fixed list.\n\n**Keyboard:** ↓/↑ open and move, Enter or Space picks, Esc closes, Backspace removes the last label in multi-select.', 'Select') } } },
 } satisfies Meta<typeof Select>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Playground: Story = {};
+export const Playground: Story = { parameters: { layout: 'centered' } };
 const STATES: Array<[string, string]> = [['', 'Default'], ['is-hover', 'Hover'], ['is-focus', 'Focused'], ['error', 'Error'], ['disabled', 'Disabled'], ['readonly', 'Read-only']];
 export const AllStates: Story = {
-  name: 'All states', parameters: { controls: { disable: true }, fullWidth: true },
+  name: 'All states', tags: ['!dev'], parameters: { controls: { disable: true }, fullWidth: true },
   render: () => <StateTable cols={['No value selected', 'Single-choice selected', 'Multi-choice selected']} rows={STATES.map(([st, l]) => ({ label: l, cells: ['', 'Quarterly', ['Weekly', 'Monthly']].map((v, i) => (
     <div style={{ width: 220 }}><Select label="Label" required hint="More about this field" leadingIcon options={OPTIONS} message="info message" multiple={i === 2}
       defaultValue={v || undefined} className={st.startsWith('is-') ? st : undefined} error={st === 'error' ? 'error message' : undefined} disabled={st === 'disabled'} readOnly={st === 'readonly'} /></div>)) }))} />,
