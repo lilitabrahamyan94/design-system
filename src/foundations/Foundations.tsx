@@ -13,7 +13,7 @@ function Swatch({ cssVar, t, shown }: { cssVar: string; t: Tok; shown: string })
   return (
     <figure className="fd-sw">
       <div className="fd-chip"><i style={{ background: `var(${cssVar})` }} /></div>
-      <figcaption><b>{t.$extensions?.figma}</b><span className="fd-hex">{shown}</span><span className="fd-var">{cssVar}</span>{t.$description && <span className="fd-note">⚠ {t.$description}</span>}</figcaption>
+      <figcaption><b>{t.$extensions?.figma}</b><span className="fd-hex">{shown}</span><span className="fd-var">{cssVar}</span>{import.meta.env.DEV && t.$description && <span className="fd-note">⚠ {t.$description}</span>}</figcaption>
     </figure>
   );
 }
@@ -56,7 +56,7 @@ export function TypeScale() {
               <div className="fd-row" key={k}>
                 <div className="fd-meta"><b>{t.$extensions.figma}</b><span>{W[String(res(v.fontWeight))]} {String(res(v.fontWeight))}</span><span>{String(res(v.fontSize))} / {String(res(v.lineHeight))}</span>{ls !== '0em' && <span>Letter spacing {ls}</span>}<code>.text-{g}-{k}</code></div>
                 <p className={`text-${g}-${k}`}>The quick brown fox jumps over the lazy dog</p>
-                {t.$description && <span className="fd-note">⚠ {t.$description}</span>}
+                {import.meta.env.DEV && t.$description && <span className="fd-note">⚠ {t.$description}</span>}
               </div>
             );
           })}

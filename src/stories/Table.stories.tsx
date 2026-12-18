@@ -37,20 +37,12 @@ const meta: Meta<Args> = {
   render: a => <Card variant="secondary" title="Placements" flush actions={<Button variant="tertiary" size="s" leadingIcon={<Icon name="ui-16pt/download" />}>Download</Button>}>
     <Table<Ad> label="Placements" columns={columns} rows={a.noData ? [] : ads} selectable={a.selectable} stickyFirstColumn={a.stickyFirstColumn} highlighted={a.highlight ? ['3'] : []} groupBy={a.categories ? 'format' : undefined}
       total={a.totalRow ? { placement: 'Total', impressions: ads.reduce((n, r) => n + r.impressions, 0).toLocaleString('en-US') } : undefined} /></Card>,
-  parameters: { docs: { description: { component: notes('Tables show a lot of data so people can scan and compare it. Always place a table in a **secondary card**: the card title names the data, and the buttons on the right change it.\n\nText goes to the left, numbers to the right. Cells can hold a link, a Status, a Sparkline or an action.', {
-    decisions: [
-      '**The highlighted row is Electric Indigo at 8%** with semibold text. Figma uses the old brand pink.',
-      '**Sorting shows one arrow.** It turns indigo on the sorted column and flips for descending order.',
-      '**Inline editing starts with a double click or Enter.** Enter saves, Esc cancels.',
-      '**"Positive" text in the status badge is a darker green.** Leaf Green 100 is only 4:1 on its own tint.',
-    ],
-    issues: ['**There is no loading of very long lists.** For hundreds of rows, add Pagination under the card.'],
-  }) } } },
+  parameters: { docs: { description: { component: notes('Tables show a lot of data so people can scan and compare it. Always place a table in a **secondary card**: the card title names the data, and the buttons on the right change it.\n\nText goes to the left, numbers to the right. Cells can hold a link, a Status, a Sparkline or an action.', 'Table') } } },
 };
 export default meta;
 type Story = StoryObj<Args>;
 
-export const Playground: Story = {};
+export const Playground: Story = { parameters: { layout: 'centered' } };
 
 const simple: Column<Ad>[] = columns.slice(0, 4);
 function Editable() {
@@ -59,7 +51,7 @@ function Editable() {
 }
 const wide = Array.from({ length: 12 }, (_, i) => ({ key: `m${i}`, label: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][i], align: 'right' as const, width: 90, render: (r: Ad) => { const v = ((r.impressions * 7 + (i + 3) * (Number(r.id) + 12) * 5) % 97) / 10 - 4; return <span className={v < 0 ? 'ds-value--negative' : 'ds-value--positive'}>{v > 0 && '+'}{v.toFixed(1)}%</span>; } }));
 export const AllStates: Story = {
-  name: 'All states', parameters: { controls: { disable: true } },
+  name: 'All states', tags: ['!dev'], parameters: { controls: { disable: true } },
   render: () => <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 24, maxWidth: 860 }}>
     <Card variant="secondary" title="All cell types, with selection" flush><Table<Ad> label="Cell types" columns={columns} rows={ads} selectable selected={['2']} defaultSort={{ key: 'impressions', dir: 'desc' }} /></Card>
     <Card variant="secondary" title="Category rows, a highlighted row and a total row" flush><Table<Ad> label="Categories" columns={simple} rows={ads} groupBy="format" highlighted={['3']} total={{ placement: 'Total', impressions: '186,217', cpm: '£1.40' }} /></Card>

@@ -26,21 +26,15 @@ const meta: Meta<Args> = {
     open: { control: false }, onClose: { control: false }, inline: { table: { disable: true } }, children: { control: false }, footer: { control: false }, search: { control: false },
   },
   render: args => <Demo {...args} />,
-  parameters: { docs: { description: { component: notes('A popup window for a focused task: upload a file, fill in a short form, pick from a list. Put the main action on the right. Add **Back** only when the popup has several steps.\n\n**Keyboard:** focus stays inside, Esc closes.', {
-    decisions: [
-      '**It uses the native `<dialog>` element.** The browser blocks the page behind and returns focus after closing.',
-      '**Sizes set the width and the minimum height.** Long content scrolls, and the title and buttons stay in place.',
-      '**The background is Gray 80 at 16%,** as in the kit.',
-    ],
-  }) } } },
+  parameters: { docs: { description: { component: notes('A popup window for a focused task: upload a file, fill in a short form, pick from a list. Put the main action on the right. Add **Back** only when the popup has several steps.\n\n**Keyboard:** focus stays inside, Esc closes.', 'Modal') } } },
 };
 export default meta;
 type Story = StoryObj<Args>;
 
-export const Playground: Story = {};
+export const Playground: Story = { parameters: { layout: 'centered' } };
 const sizes = { xs: 'Extra small, 320', s: 'Small, 480', m: 'Medium, 640', l: 'Large, 960' };
 export const AllStates: Story = {
-  name: 'All states', parameters: { controls: { disable: true } },
+  name: 'All states', tags: ['!dev'], parameters: { controls: { disable: true } },
   render: () => <div style={{ display: 'grid', gap: 24 }}>
     {(['xs', 's', 'm', 'l'] as const).map(s => <Modal key={s} inline open size={s} title={sizes[s]} onClose={() => {}} onBack={() => {}} footer={<Button>Next</Button>}>Content goes here.</Modal>)}
     <Modal inline open size="xs" title="With search" onClose={() => {}} search={<Input label="Search" placeholder="Type a name" />} footer={footer}>The search stays in place while the list scrolls.</Modal>
