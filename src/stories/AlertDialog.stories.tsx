@@ -15,19 +15,14 @@ const meta = {
   args: { ...args, open: false, onClose: () => {}, onConfirm: () => {} },
   argTypes: { children: { name: 'text', control: 'text' }, open: { control: false }, onClose: { control: false }, onConfirm: { control: false }, inline: { table: { disable: true } } },
   render: a => <Demo {...a} />,
-  parameters: { docs: { description: { component: notes('Interrupts the person to confirm an important decision. Called "Alert Message" in Figma. Ask a clear question in the title, say what will happen in the text, and name the buttons after the action: "Delete", not "OK".', {
-    decisions: [
-      '**There is no close icon.** The person has to choose one of the two buttons. Esc counts as cancel.',
-      '**The warning icon is Sun Orange 120.** The Figma yellow is too light on the yellow background.',
-    ],
-  }) } } },
+  parameters: { docs: { description: { component: notes('Interrupts the person to confirm an important decision. Called "Alert Message" in Figma. Ask a clear question in the title, say what will happen in the text, and name the buttons after the action: "Delete", not "OK".', 'AlertDialog') } } },
 } satisfies Meta<typeof AlertDialog>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Playground: Story = {};
+export const Playground: Story = { parameters: { layout: 'centered' } };
 export const AllStates: Story = {
-  name: 'All states', parameters: { controls: { disable: true } },
+  name: 'All states', tags: ['!dev'], parameters: { controls: { disable: true } },
   render: () => <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap', alignItems: 'flex-start' }}>
     <AlertDialog {...args} inline open onClose={() => {}} onConfirm={() => {}} />
     <AlertDialog inline open title="Leave without saving?" confirmLabel="Leave" cancelLabel="Stay" onClose={() => {}} onConfirm={() => {}} />

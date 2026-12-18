@@ -20,19 +20,14 @@ const meta: Meta<Args> = {
     columns: { control: 'inline-radio', options: ['auto', '2'], mapping: { auto: undefined, 2: 2 } },
   },
   render: ({ count, dot, ...a }) => <div style={{ width: count === 1 ? 212 : 440 }}><MetricCard {...a} metrics={data.slice(0, count)} indicator={dot === 'none' ? undefined : { tone: dot, label: dots[dot] }} /></div>,
-  parameters: { docs: { description: { component: notes('Metric cards show 1 to 4 key numbers under one title. Use **large** for the main numbers of a page and **compact** inside a secondary card. Four numbers can also sit in a 2x2 grid.', {
-    decisions: [
-      '**Colour only means good or bad news.** Figma shows every value in red. Here a number is black until you set the tone.',
-      '**The dot always has a text meaning,** for screen readers and as a tooltip. Colour alone is not enough.',
-    ],
-  }) } } },
+  parameters: { docs: { description: { component: notes('Metric cards show 1 to 4 key numbers under one title. Use **large** for the main numbers of a page and **compact** inside a secondary card. Four numbers can also sit in a 2x2 grid.', 'MetricCard') } } },
 };
 export default meta;
 type Story = StoryObj<Args>;
 
-export const Playground: Story = {};
+export const Playground: Story = { parameters: { layout: 'centered' } };
 export const AllStates: Story = {
-  name: 'All states', parameters: { controls: { disable: true } },
+  name: 'All states', tags: ['!dev'], parameters: { controls: { disable: true } },
   render: () => <StateTable cols={['Large', 'Compact']} rows={[1, 2, 3, 4, 5].map(n => ({ label: n === 5 ? '2x2' : String(n), cells: (['large', 'compact'] as const).map(size => (
     <div style={{ width: n === 1 ? 212 : 440 }}><MetricCard title="Campaign result" size={size} metrics={data.slice(0, Math.min(n, 4))} columns={n === 5 ? 2 : undefined} indicator={{ tone: 'positive', label: 'On track' }} /></div>)) }))} />,
 };

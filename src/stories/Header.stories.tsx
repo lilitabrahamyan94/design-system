@@ -17,20 +17,14 @@ const meta: Meta<Args> = {
     logo: { control: false }, items: { table: { disable: true } }, current: { table: { disable: true } },
   },
   render: ({ count, apps, help, ...a }) => <Live {...a} items={nav(count)} onAppsClick={apps ? () => {} : undefined} onHelpClick={help ? () => {} : undefined} />,
-  parameters: { layout: 'fullscreen', docs: { description: { component: notes('The main bar at the top of every page. From left to right: all applications, logo, application name, menu, help and account. The menu has up to 10 items and scrolls sideways on narrow screens.', {
-    decisions: [
-      '**The line under the open section is Electric Indigo.** Figma uses the old brand pink.',
-      '**The logo is a slot.** Pass your own image, so the component works for any product.',
-      '**Under 900px the names are hidden** and only the logo, menu and avatar stay.',
-    ],
-  }) } } },
+  parameters: { layout: 'fullscreen', docs: { description: { component: notes('The main bar at the top of every page. From left to right: all applications, logo, application name, menu, help and account. The menu has up to 10 items and scrolls sideways on narrow screens.', 'Header') } } },
 };
 export default meta;
 type Story = StoryObj<Args>;
 
 export const Playground: Story = {};
 export const AllStates: Story = {
-  name: 'All states', parameters: { controls: { disable: true } },
+  name: 'All states', tags: ['!dev'], parameters: { controls: { disable: true } },
   render: () => <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 24, padding: '24px 0', background: 'var(--color-gray-04)' }}>
     {[3, 5, 8].map(n => <Live key={n} logo={<Logo />} appName="Media reports" items={nav(n)} onAppsClick={() => {}} onHelpClick={() => {}} user={{ name: 'Anna Smith' }} compactUser={n === 8} />)}
     <Header logo={<Logo />} onHelpClick={() => {}} user={{}} />
