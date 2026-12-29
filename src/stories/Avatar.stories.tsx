@@ -3,7 +3,7 @@ import { Avatar, AvatarGroup } from '../components/Header';
 import { StateTable, notes } from './helpers';
 
 const people = ['Lia Adams', 'Maria Lopez', 'Daniel Owen', 'Sam Field', 'Nora Kent', 'Ivan Petrov', 'Emma Stone', 'Leo Brandt'].map(name => ({ name }));
-const photo = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#bbe7f9"/><circle cx="16" cy="13" r="6" fill="#5a2882"/><ellipse cx="16" cy="30" rx="11" ry="9" fill="#5a2882"/></svg>');
+const photo = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#bbe7f9"/><circle cx="16" cy="13" r="6" fill="#4329bc"/><ellipse cx="16" cy="30" rx="11" ry="9" fill="#4329bc"/></svg>');
 const meta = {
   title: 'Components/Avatar',
   component: Avatar,

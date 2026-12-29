@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from 'react';
 import { Icon } from '../icons';
 import { cx } from './cx';
+import { Tooltip } from './Overlay';
 
 export type MessageType = 'info' | 'success' | 'warning' | 'error';
 export type FieldBaseProps = {
@@ -26,9 +27,17 @@ export type FieldBaseProps = {
 
 const MSG_ICON: Record<MessageType, string> = { info: 'field-info', success: 'field-success', warning: 'field-warning', error: 'field-error' };
 
-export function AssistiveMessage({ type = 'info', id, children }: { type?: MessageType; id?: string; children: ReactNode }) {
+export type AssistiveMessageProps = {
+  type?: MessageType;
+  /** Greys the message out, for a disabled field */
+  disabled?: boolean;
+  id?: string;
+  children: ReactNode;
+};
+/** Message under a field. Disabled fields grey it out. */
+export function AssistiveMessage({ type = 'info', disabled, id, children }: AssistiveMessageProps) {
   return (
-    <span className={cx('field__msg', type !== 'info' && `field__msg--${type}`)} id={id}>
+    <span className={cx('field__msg', type !== 'info' && `field__msg--${type}`, disabled && 'field__msg--disabled')} id={id}>
       <Icon name={`ui-component/${MSG_ICON[type]}`} /><span>{children}</span>
     </span>
   );
@@ -41,12 +50,16 @@ function Shell({ label, required, hint, message, messageType = 'info', error, sh
     <div className={cx('field', variant, error && 'is-error', state.disabled && 'is-disabled', state.readOnly && 'is-readonly', className)}>
       <div className="field__head">
         <label className="field__label" htmlFor={id}>{required && <span className="field__req" aria-hidden="true">*</span>}{label}</label>
-        {hint && <span className="field__hint" title={hint} role="img" aria-label={hint}><Icon name="ui-component/field-info" /></span>}
+        {hint && (
+          <Tooltip content={hint}>
+            <button type="button" className="field__hint" aria-label={`About ${label}`}><Icon name="ui-component/field-info" /></button>
+          </Tooltip>
+        )}
       </div>
       {children}
       {(msg || showCounter) && (
         <div className="field__foot">
-          {msg ? <AssistiveMessage type={error ? 'error' : messageType} id={`${id}-msg`}>{msg}</AssistiveMessage> : <span />}
+          {msg ? <AssistiveMessage type={error ? 'error' : messageType} disabled={state.disabled} id={`${id}-msg`}>{msg}</AssistiveMessage> : <span />}
           {showCounter && max && <span className="field__count">{count}/{max} symbols</span>}
         </div>
       )}

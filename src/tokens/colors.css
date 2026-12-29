@@ -23,9 +23,9 @@
   --color-gray-80-alpha-48: #3333337a;
   --color-sun-orange-020: #fce8d4;
   --color-sun-orange-040: #f9d2aa;
-  --color-sun-orange-080: #f2a455;
-  --color-sun-orange-100: #f08c29;
-  --color-sun-orange-120: #b25e00; /* Added for warning text (4.7:1 on white). Not in Figma yet */
+  --color-sun-orange-060: #f2a455;
+  --color-sun-orange-080: #f08c29;
+  --color-sun-orange-100: #b25e00;
   --color-sand-yellow-020: #fcf5d4;
   --color-sand-yellow-040: #faeaa9;
   --color-sand-yellow-060: #f5e17f;
@@ -51,16 +51,11 @@
   --color-electric-indigo-060: #7f66f0;
   --color-electric-indigo-080: #5433eb;
   --color-electric-indigo-100: #4329bc;
-  --color-floral-purple-020: #ded4e6;
-  --color-floral-purple-040: #bda9cd;
-  --color-floral-purple-060: #9c7eb4;
-  --color-floral-purple-080: #7b539b;
-  --color-floral-purple-100: #5a2882;
   --color-red-blaze-020: #fad4d4;
   --color-red-blaze-040: #f5aaaa;
   --color-red-blaze-060: #eb5555;
   --color-red-blaze-080: #e81a1a;
-  --color-red-blaze-100: #671c1f; /* Check: breaks the scale (darker than 080, hue shifts to maroon) */
+  --color-red-blaze-100: #671c1f;
   --semantic-text-on-light-primary: var(--color-gray-96);
   --semantic-text-on-light-secondary: var(--color-gray-56);
   --semantic-surface-papyrus: var(--color-gray-02);

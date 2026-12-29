@@ -169,26 +169,25 @@
           "figma": "Sun Orange 040"
         }
       },
-      "080": {
+      "060": {
         "$value": "#f2a455",
+        "$type": "color",
+        "$extensions": {
+          "figma": "Sun Orange 060"
+        }
+      },
+      "080": {
+        "$value": "#f08c29",
         "$type": "color",
         "$extensions": {
           "figma": "Sun Orange 080"
         }
       },
       "100": {
-        "$value": "#f08c29",
+        "$value": "#b25e00",
         "$type": "color",
         "$extensions": {
           "figma": "Sun Orange 100"
-        }
-      },
-      "120": {
-        "$value": "#b25e00",
-        "$type": "color",
-        "$description": "Added for warning text (4.7:1 on white). Not in Figma yet",
-        "$extensions": {
-          "figma": "Sun Orange 120"
         }
       }
     },
@@ -377,43 +376,6 @@
         }
       }
     },
-    "floral-purple": {
-      "020": {
-        "$value": "#ded4e6",
-        "$type": "color",
-        "$extensions": {
-          "figma": "Floral Purple 020"
-        }
-      },
-      "040": {
-        "$value": "#bda9cd",
-        "$type": "color",
-        "$extensions": {
-          "figma": "Floral Purple 040"
-        }
-      },
-      "060": {
-        "$value": "#9c7eb4",
-        "$type": "color",
-        "$extensions": {
-          "figma": "Floral Purple 060"
-        }
-      },
-      "080": {
-        "$value": "#7b539b",
-        "$type": "color",
-        "$extensions": {
-          "figma": "Floral Purple 080"
-        }
-      },
-      "100": {
-        "$value": "#5a2882",
-        "$type": "color",
-        "$extensions": {
-          "figma": "Floral Purple 100"
-        }
-      }
-    },
     "red-blaze": {
       "020": {
         "$value": "#fad4d4",
@@ -448,8 +410,7 @@
         "$type": "color",
         "$extensions": {
           "figma": "Red Blaze 100"
-        },
-        "$description": "Check: breaks the scale (darker than 080, hue shifts to maroon)"
+        }
       }
     }
   },

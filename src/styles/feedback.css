@@ -2,7 +2,7 @@
 :root {
   --tone-info: var(--color-electric-indigo-080);     /* was Twilight Blue in Figma */
   --tone-success: var(--color-leaf-green-100);
-  --tone-warning: var(--color-sun-orange-120);       /* Figma uses Orange 080 (2:1) */
+  --tone-warning: var(--color-sun-orange-100);       /* Figma used the old Orange 080, now 060 (2:1) */
   --tone-error: var(--color-red-blaze-080);
   --toast-shadow: 0 4px 4px rgba(0, 0, 0, .05), 0 0 24px rgba(0, 0, 0, .08);
   --note-info: #5433eb29;                            /* Electric Indigo 080 at 16% */

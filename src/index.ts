@@ -1,5 +1,5 @@
 export { Button, ButtonGroup, type ButtonProps } from './components/Button';
-export { Input, TextArea, Select, AssistiveMessage, type InputProps, type TextAreaProps, type SelectProps } from './components/Field';
+export { Input, TextArea, Select, AssistiveMessage, type AssistiveMessageProps, type InputProps, type TextAreaProps, type SelectProps } from './components/Field';
 export { Toggle, Checkbox, Radio, RadioGroup } from './components/Choice';
 export { Tabs, type TabItem } from './components/Tabs';
 export { Uploader, FileItem, FileList, FileUploadDemo } from './components/FileUpload';
