@@ -1,6 +1,6 @@
 # Design System
 
-React components and design tokens built from the Genesis Figma kit, documented in Storybook.
+React components and design tokens built from a Figma kit, documented in Storybook.
 
 ## Run it
 

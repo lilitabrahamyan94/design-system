@@ -48,7 +48,7 @@
 .ds-metric__dot { width: 8px; height: 8px; border-radius: 50%; margin: 4px; flex: none; }
 .ds-metric__dot--positive { background: var(--color-leaf-green-100); }
 .ds-metric__dot--negative { background: var(--color-red-blaze-080); }
-.ds-metric__dot--warning { background: var(--color-sun-orange-120); }
+.ds-metric__dot--warning { background: var(--color-sun-orange-100); }
 .ds-metric__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px 8px; }
 .ds-metric--compact .ds-metric__list { row-gap: 8px; }
 .ds-metric__list li { display: flex; flex-direction: column; min-width: 0; margin: 0; }

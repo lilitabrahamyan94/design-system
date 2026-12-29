@@ -37,7 +37,7 @@
   letter-spacing: var(--font-letter-spacing-snug);
 }
 
-/* Heading/H1 — Doc frame says line-height 16, variable says 20 — using 20 */
+/* Heading/H1 */
 .text-heading-h1 {
   font-family: var(--font-family-sans);
   font-weight: var(--font-weight-medium);
@@ -82,7 +82,7 @@
   letter-spacing: var(--font-letter-spacing-normal);
 }
 
-/* Caption/Default — Doc frame says Medium, variable says Regular — using Regular */
+/* Caption/Default */
 .text-caption-default {
   font-family: var(--font-family-sans);
   font-weight: var(--font-weight-regular);

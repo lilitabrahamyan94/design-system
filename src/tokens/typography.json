@@ -1,5 +1,5 @@
 {
-  "$description": "Genesis Design Kit \u2014 typography tokens. Source: Figma rERrl5l5If8XdYichRkEK1, node 3410:43120",
+  "$description": "Typography tokens",
   "font": {
     "family": {
       "sans": {
@@ -130,8 +130,7 @@
         },
         "$extensions": {
           "figma": "Heading/H1"
-        },
-        "$description": "Doc frame says line-height 16, variable says 20 \u2014 using 20"
+        }
       },
       "h2": {
         "$type": "typography",
@@ -200,8 +199,7 @@
         },
         "$extensions": {
           "figma": "Caption/Default"
-        },
-        "$description": "Doc frame says Medium, variable says Regular \u2014 using Regular"
+        }
       },
       "highlighted": {
         "$type": "typography",

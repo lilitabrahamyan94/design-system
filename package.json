@@ -1,7 +1,7 @@
 {
   "name": "@lilit/design-system",
   "version": "0.1.0",
-  "description": "Design system components and tokens, built from the Genesis Figma kit",
+  "description": "Design system components and tokens",
   "type": "module",
   "private": true,
   "scripts": {
