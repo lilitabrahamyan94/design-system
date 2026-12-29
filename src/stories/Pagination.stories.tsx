@@ -8,7 +8,7 @@ const meta = {
   title: 'Components/Pagination',
   component: Pagination,
   args: { pages: 12, page: 1, disabled: false, onChange: () => {} },
-  argTypes: { pages: { control: { type: 'range', min: 1, max: 30 } }, page: { control: 'number' }, onChange: { control: false } },
+  argTypes: { pages: { control: { type: 'range', min: 1, max: 30 } }, page: { control: 'number' }, onChange: { control: false }, label: { description: 'Name read by screen readers, not visible on screen', control: false }, className: { table: { disable: true } } },
   render: a => <Live key={a.page} {...a} />,
   parameters: { docs: { description: { component: notes('Splits a long list into pages. Up to 7 pages are all visible. With more, the middle is shortened to "...".', 'Pagination') } } },
 } satisfies Meta<typeof Pagination>;

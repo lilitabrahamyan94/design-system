@@ -39,7 +39,7 @@
 .ds-avatar--s svg { width: 16px; height: 16px; }
 .ds-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ds-avatar:is([class*="--tint-"], .ds-avatar--more) { color: #fff; }
-.ds-avatar--tint-0 { background: var(--color-floral-purple-100); } .ds-avatar--tint-1 { background: var(--color-electric-indigo-080); } .ds-avatar--tint-2 { background: var(--color-leaf-green-100); } .ds-avatar--tint-3 { background: var(--color-sun-orange-120); }
+.ds-avatar--tint-0 { background: var(--color-red-blaze-100); } .ds-avatar--tint-1 { background: var(--color-electric-indigo-080); } .ds-avatar--tint-2 { background: var(--color-leaf-green-100); } .ds-avatar--tint-3 { background: var(--color-sun-orange-100); }
 .ds-avatar--more { background: var(--color-gray-64); }
 .ds-avatars { display: inline-flex; }
 .ds-avatars > * + * { margin-left: -5px; }

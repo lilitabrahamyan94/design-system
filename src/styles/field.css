@@ -21,7 +21,8 @@
   --field-msg-info: var(--color-electric-indigo-080);             /* Field/Messages/Message Info */
   --field-msg-success: var(--color-leaf-green-100);             /* Field/Messages/Message Success. Figma uses 080, 3.2:1 */
   --field-msg-error: var(--color-red-blaze-080);                /* Field/Messages/Message Error */
-  --field-msg-warning: var(--color-sun-orange-120);             /* Field/Messages/Message Warning. Figma uses 080, 2.1:1 */
+  --field-msg-warning: var(--color-sun-orange-100);             /* Field/Messages/Message Warning. Figma used the old 080 (now 060), 2.1:1 */
+  --field-msg-disabled: var(--color-gray-24);                   /* Field/Messages/Message Disabled, same as disabled text */
   --field-radius: 8px;
   /* Dropdown */
   --dropdown-bg: var(--color-base-white);                       /* Surface/Paper */
@@ -47,6 +48,7 @@
 .field__label { flex: 1; min-width: 0; font-size: 11px; line-height: 16px; font-weight: var(--font-weight-medium); color: var(--field-label); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .field__req { color: var(--field-msg-error); font-weight: var(--font-weight-medium); }
 .field__hint { flex: none; width: 16px; height: 16px; color: var(--field-icon); display: inline-flex; padding: 0; border: 0; background: none; cursor: help; }
+.field__hint:focus-visible { outline: 2px solid var(--field-stroke-focus); outline-offset: 1px; border-radius: 2px; }
 .field__hint svg, .field__icon svg, .field__btn svg, .field__msg svg { display: block; }
 
 /* control box */
@@ -77,6 +79,7 @@ textarea.field__input { height: auto; min-height: 48px; resize: vertical; }
 .field__msg--success { color: var(--field-msg-success); }
 .field__msg--error { color: var(--field-msg-error); }
 .field__msg--warning { color: var(--field-msg-warning); }
+.field__msg--disabled { color: var(--field-msg-disabled); }
 .field__count { color: var(--field-counter); white-space: nowrap; margin-left: auto; }
 
 /* read-only */
@@ -90,6 +93,7 @@ textarea.field__input { height: auto; min-height: 48px; resize: vertical; }
 .field.is-disabled .field__input, .field.is-disabled .field__input::placeholder, .field.is-disabled .field__value { color: var(--field-disabled-text); }
 .field.is-disabled .field__icon, .field.is-disabled .field__btn { color: var(--field-icon-disabled); }
 .field.is-disabled .field__count { color: var(--field-counter-disabled); }
+.field.is-disabled .field__hint { color: var(--field-icon-disabled); }
 
 /* ---------- Select ---------- */
 .field--select .field__control { cursor: pointer; align-items: stretch; }

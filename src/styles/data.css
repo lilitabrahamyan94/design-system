@@ -13,10 +13,10 @@
   --status-inactive-text: var(--color-gray-80);
   /* Chart colours in a fixed order. Checked for colour blindness: neighbours stay different. */
   --chart-1: var(--color-electric-indigo-080);
-  --chart-2: var(--color-sun-orange-100);
+  --chart-2: var(--color-sun-orange-080);
   --chart-3: var(--color-leaf-green-100);
   --chart-4: var(--color-sky-blue-100);
-  --chart-5: var(--color-floral-purple-080);
+  --chart-5: var(--color-red-blaze-100);
   --chart-grid: var(--color-gray-08);
   --chart-axis: var(--color-gray-56);                  /* Figma uses #999999 (2.8:1) */
   --chip-bg: #f9f9fa;                                  /* hard-coded in Figma — not a token */
