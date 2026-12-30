@@ -559,6 +559,19 @@
   "bytes": 909
  },
  {
+  "group": "UI Icons 16pt",
+  "sub": "",
+  "label": "Sort",
+  "layer": "Icon / 16pt / Sort",
+  "size": "16x16",
+  "file": "ui-16pt/sort.svg",
+  "mono": true,
+  "colors": [
+   "#999999"
+  ],
+  "bytes": 232
+ },
+ {
   "group": "UI Icons 24pt",
   "sub": "",
   "label": "Send Prompt",
@@ -769,16 +782,15 @@
  {
   "group": "UI Icons 24pt",
   "sub": "",
-  "label": "Copy to clipboard",
-  "layer": "Icon Enlarge",
+  "label": "Resize Handle",
+  "layer": "Icon / 24pt / Resize Handle",
   "size": "24x24",
-  "file": "ui-24pt/copy-to-clipboard.svg",
+  "file": "ui-24pt/resize-handle.svg",
   "mono": true,
   "colors": [
    "#EBEBEB"
   ],
-  "bytes": 292,
-  "note": "Figma layer is only a corner fragment (\"Icon Enlarge\"), not a clipboard icon"
+  "bytes": 292
  },
  {
   "group": "UI Icons 16pt",
@@ -792,6 +804,19 @@
    "#EB5555"
   ],
   "bytes": 701
+ },
+ {
+  "group": "UI Icons 16pt",
+  "sub": "",
+  "label": "Success",
+  "layer": "Icon / 16pt / Success",
+  "size": "16x16",
+  "file": "ui-16pt/success.svg",
+  "mono": false,
+  "colors": [
+   "#9CB840"
+  ],
+  "bytes": 521
  },
  {
   "group": "UI Icons 16pt",
@@ -843,8 +868,7 @@
   "colors": [
    "#999999"
   ],
-  "bytes": 710,
-  "note": "Figma label says \"Leave\" (duplicate label)"
+  "bytes": 710
  },
  {
   "group": "UI Icons 16pt",
@@ -1102,22 +1126,20 @@
   "file": "ui-16pt/loader.svg",
   "mono": true,
   "colors": [],
-  "bytes": 1551,
-  "note": "Rebuilt: Figma uses an angular gradient, which SVG cannot express"
+  "bytes": 1742
  },
  {
   "group": "UI Icons 16pt",
   "sub": "",
   "label": "Database",
-  "layer": "database_24dp_5F6368_FILL0_wght400_GRAD0_opsz24 1",
+  "layer": "Icon / 16pt / Database",
   "size": "16x16",
   "file": "ui-16pt/database.svg",
   "mono": true,
   "colors": [
    "#999999"
   ],
-  "bytes": 2573,
-  "note": "Figma label says \"Copy to clipboard\", layer is a database icon"
+  "bytes": 2573
  },
  {
   "group": "UI Icons 16pt",
@@ -1136,15 +1158,14 @@
   "group": "UI Icons 16pt",
   "sub": "",
   "label": "Line Chart",
-  "layer": "Icon / 16dpt / Copy Clipboard",
+  "layer": "Icon / 16pt / Line Chart",
   "size": "16x16",
   "file": "ui-16pt/line-chart.svg",
   "mono": true,
   "colors": [
    "#999999"
   ],
-  "bytes": 519,
-  "note": "Figma layer is named \"Copy Clipboard\""
+  "bytes": 519
  },
  {
   "group": "UI Icons 16pt",
@@ -1404,8 +1425,7 @@
   "colors": [
    "#9698A2"
   ],
-  "bytes": 312,
-  "note": "Figma label says \"Copy to clipboard\", layer is ArrowDown"
+  "bytes": 312
  },
  {
   "group": "UI Icons 16pt",
@@ -1449,6 +1469,19 @@
  {
   "group": "UI Icons 16pt",
   "sub": "",
+  "label": "More Vertical",
+  "layer": "Icon / 16pt / More Vert",
+  "size": "16x16",
+  "file": "ui-16pt/more-vertical.svg",
+  "mono": true,
+  "colors": [
+   "#999999"
+  ],
+  "bytes": 294
+ },
+ {
+  "group": "UI Icons 16pt",
+  "sub": "",
   "label": "Configuration",
   "layer": "Icon / 16pt / Configuration",
   "size": "16x16",
@@ -1475,44 +1508,41 @@
  {
   "group": "UI Icons 16pt",
   "sub": "",
-  "label": "Category 2",
-  "layer": "Icon / 16pt / Category",
+  "label": "Category Small",
+  "layer": "Icon / 16pt / Category Small",
   "size": "16x16",
-  "file": "ui-16pt/category-2.svg",
+  "file": "ui-16pt/category-small.svg",
   "mono": true,
   "colors": [
    "#C2C2C2"
   ],
-  "bytes": 2773,
-  "note": "Second variant with the same name in Figma"
+  "bytes": 2773
  },
  {
   "group": "UI Icons 16pt",
   "sub": "",
-  "label": "Like 2",
-  "layer": "Icon / 16dp / Like",
+  "label": "Like Rounded",
+  "layer": "Icon / 16pt / Like Rounded",
   "size": "16x16",
-  "file": "ui-16pt/like-2.svg",
+  "file": "ui-16pt/like-rounded.svg",
   "mono": true,
   "colors": [
    "#999999"
   ],
-  "bytes": 742,
-  "note": "Second variant with the same name in Figma"
+  "bytes": 742
  },
  {
   "group": "UI Icons 16pt",
   "sub": "",
-  "label": "Dislike 2",
-  "layer": "Icon / 16dp / Dislike",
+  "label": "Dislike Rounded",
+  "layer": "Icon / 16pt / Dislike Rounded",
   "size": "16x16",
-  "file": "ui-16pt/dislike-2.svg",
+  "file": "ui-16pt/dislike-rounded.svg",
   "mono": true,
   "colors": [
    "#999999"
   ],
-  "bytes": 731,
-  "note": "Second variant with the same name in Figma"
+  "bytes": 731
  },
  {
   "group": "UI Icons 16pt",
@@ -1699,16 +1729,15 @@
  {
   "group": "UI Icons 16pt",
   "sub": "",
-  "label": "Shared Chat 2",
-  "layer": "Icon / 16pt / SharedChat",
+  "label": "Shared Chat Arrow",
+  "layer": "Icon / 16pt / Shared Chat Arrow",
   "size": "16x16",
-  "file": "ui-16pt/shared-chat-2.svg",
+  "file": "ui-16pt/shared-chat-arrow.svg",
   "mono": true,
   "colors": [
    "#999999"
   ],
-  "bytes": 566,
-  "note": "Second variant with the same name in Figma"
+  "bytes": 566
  },
  {
   "group": "UI Icons 16pt",
